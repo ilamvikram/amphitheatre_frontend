@@ -1,0 +1,397 @@
+<div class="container-m">
+  <div
+    style="
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: max-content;
+      padding: 20px;
+      gap: 10px;
+    "
+  >
+    <div style="display: flex; width: 100%; height: 60px">
+      <div style="display: flex; flex-direction: column; width: 100%">
+        <span
+          style="
+            font-size: 25px;
+            color: var(
+              --theatreverse-booking-lovable-app-burgundy,
+              var(--color-red-25, #800020)
+            );
+            font-size: 25px;
+            font-weight: 500;
+          "
+          >Manage Vendors</span
+        >
+        <span
+          style="
+            font-size: 15px;
+            color: var(
+              --theatreverse-booking-lovable-app-dove-gray,
+              var(--color-grey-45, #737373)
+            );
+          "
+          >View and manage all amphithreatre vendors</span
+        >
+      </div>
+    </div>
+    <div
+      style="
+        display: flex;
+        width: 100%;
+        height: 60px;
+        background-color: rgb(255, 255, 255);
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        padding: 10px;
+        border-radius: 10px;
+      "
+    >
+      <div
+        style="
+          width: 40%;
+          height: max-content;
+          background-color: #ffffff;
+          border-radius: 8px;
+        "
+      >
+        <nz-mention
+          nzPlacement="top"
+          style="background-color: #ffffff; border-radius: 8px"
+        >
+          <textarea
+            rows="1"
+            nzMentionTrigger
+            nz-input
+            placeholder="Search by name, email, or ID..."
+            style="
+              background: linear-gradient(
+                  0deg,
+                  var(--color-grey-93, #dcfce7) 0%,
+                  var(--color-grey-93, #dcfce7) 100%
+                ),
+                var(--color-white-solid, #fff);
+            "
+            (input)="onSearch($event)"
+          ></textarea>
+        </nz-mention>
+      </div>
+      <div
+        style="width: 60%; display: flex; justify-content: flex-end; gap: 20px"
+      >
+        <button
+          nz-button
+          nz-dropdown
+          [nzDropdownMenu]="columnMenu"
+          style="
+            width: 20%;
+            border-radius: 10px;
+            background: linear-gradient(
+                0deg,
+                var(--color-grey-93, #dcfce7) 0%,
+                var(--color-grey-93, #dcfce7) 100%
+              ),
+              var(--color-white-solid, #fff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+          "
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="16"
+            width="16"
+            fill="black"
+            viewBox="0 0 16 16"
+          >
+            <path d="M6 10.5v-1h4v1Zm-3-3v-1h10v1Zm3-3v-1h4v1Z" />
+          </svg>
+
+          Filter Status
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="16"
+            width="16"
+            fill="black"
+            viewBox="0 0 16 16"
+          >
+            <path d="M8 11L3 6h10Z" />
+          </svg>
+        </button>
+
+        <nz-dropdown-menu #columnMenu="nzDropdownMenu">
+          <ul nz-menu>
+            <li nz-menu-item *ngFor="let col of columns">
+              <label style="display: flex; align-items: center; gap: 6px">
+                <input
+                  type="checkbox"
+                  [checked]="col.visible"
+                  (change)="toggleColumn(col.key)"
+                />
+                {{ col.name }}
+              </label>
+            </li>
+          </ul>
+        </nz-dropdown-menu>
+
+        <button
+          nz-button
+          style="
+            width: 20%;
+            border-radius: 10px;
+            background: var(
+              --theatreverse-booking-lovable-app-maroon,
+              linear-gradient(180deg, #800000 0%, #000 153.33%)
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: white;
+          "
+          (click)="openVendorForm()"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="14"
+            width="16"
+            fill="rgba(203, 161, 81, 1)"
+            viewBox="0 0 16 16"
+          >
+            <path
+              d="M8 1v14M1 8h14"
+              stroke="rgba(203, 161, 81, 1)"
+              stroke-width="2"
+            />
+          </svg>
+
+          <span style="color: rgba(203, 161, 81, 1)">Add Vendor</span>
+        </button>
+        <!-- <button nz-button nzType="link" (click)="openVendorForm()">
+          Edit
+        </button> -->
+        <button
+          *ngIf="vendors.length > 0"
+          nz-button
+          style="
+            width: 20%;
+            border-radius: 10px;
+            background: linear-gradient(
+                0deg,
+                var(--color-grey-93, #dcfce7) 0%,
+                var(--color-grey-93, #dcfce7) 100%
+              ),
+              var(--color-white-solid, #fff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+          "
+          (click)="exportToExcel()"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="16"
+            width="16"
+            fill="black"
+            viewBox="0 0 16 16"
+          >
+            <path d="M8 1v9M4 7l4 4 4-4" stroke="black" stroke-width="2" />
+            <path d="M1 14h14" stroke="black" stroke-width="2" />
+          </svg>
+          Download Excel
+        </button>
+      </div>
+    </div>
+    <div
+      style="
+        display: flex;
+        width: 100%;
+        height: 520px;
+        background-color: rgb(255, 255, 255);
+        flex-direction: column;
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+      "
+    >
+      <div class="table-header">
+        <span class="title">All Vendors</span>
+      </div>
+      <div
+        style="
+          display: flex;
+          width: 100%;
+          height: 460px;
+          background-color: rgb(255, 255, 255);
+        "
+      >
+        <div style="width: 100%; display: flex">
+          <!-- <nz-table #virtualTable [nzBordered]="true" [nzVirtualItemSize]="54" [nzData]="vendors"
+              [nzVirtualForTrackBy]="trackByIndex" [nzFrontPagination]="false" [nzShowPagination]="true"
+              [nzPageSize]="pageSize" [nzTotal]="totalvendors" (nzPageIndexChange)="onPageIndexChange($event)"
+              [nzScroll]="{ x: '1200px', y: '288px' }"    >
+              <thead>
+                <tr>
+                  <th class="narr" nzLeft>ID</th>
+                  <th nzLeft class="narr">vendor Name</th>
+                  <th class="narr">Company Name</th>
+                  <th class="narr">Mobile</th>
+                  <th class="narr">Email</th>
+                  <th class="narr">Address</th>
+                  <th class="narr">GST No</th>
+                  <th class="narr">Documents</th>
+                  <th class="narr">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <ng-template nz-virtual-scroll let-vendor let-i="index">
+                  <tr>
+                    <td nzLeft>{{ vendor.id }}</td>
+                   <td nzLeft >{{ vendor.name }}</td>
+                    <td >{{ vendor.company_name }}</td>
+                    <td >{{ vendor.country_code }} {{ vendor.mobile }}</td>
+                    <td > {{ vendor.email }}</td>
+                    <td >{{ vendor.address }}</td>
+                    <td >{{ vendor.gst_no }}</td>
+                    <td >
+                      <a [href]="vendor.document_path" target="_blank">Link</a>
+                    </td>
+                    <td nzRight >
+                      <button nz-button nzType="link" (click)="openEditModal(vendor)">
+                        Edit
+                      </button>
+                    </td>
+                  </tr>
+                </ng-template>
+              </tbody>
+            </nz-table> -->
+
+          <nz-table
+            *ngIf="vendors.length > 0"
+            #virtualTable
+            [nzBordered]="true"
+            [nzVirtualItemSize]="54"
+            [nzData]="vendors"
+            [nzVirtualForTrackBy]="trackByIndex"
+            [nzFrontPagination]="false"
+            [nzShowPagination]="originalvendors.length > pageSize"
+            [nzPageSize]="pageSize"
+            [nzTotal]="totalvendors"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            [nzScroll]="{ y: '48vh', x: '110vw' }"
+          >
+            <thead>
+              <tr cdkDropList (cdkDropListDropped)="drop($event)">
+                <!-- <th
+                  *ngFor="let col of columns"
+                  [hidden]="!col.visible"
+                  [nzLeft]="col.fixleft"
+                  [nzRight]="col.fixright"
+                  class="narr"
+                  cdkDrag
+                >
+                  {{ col.name }}
+                </th> -->
+                <ng-container *ngFor="let col of columns">
+                  <th
+                    *ngIf="col.visible"
+                    [nzLeft]="col.fixleft"
+                    [nzRight]="col.fixright"
+                    class="narr"
+                    cdkDrag
+                  >
+                    {{ col.name }}
+                  </th>
+                </ng-container>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-template nz-virtual-scroll let-vendor let-i="index">
+                <tr>
+                  <ng-container *ngFor="let col of columns">
+                    <td
+                      *ngIf="col.visible"
+                      [nzLeft]="col.fixleft"
+                      [nzRight]="col.fixright" [ngClass]="{ 'email-cell': col.key === 'email' }"
+                    >
+                      <!-- <td
+                    *ngFor="let col of columns"
+                    [hidden]="!col.visible"
+                    [nzLeft]="col.fixleft"
+                    [nzRight]="col.fixright"
+                  > -->
+                      <ng-container [ngSwitch]="col.key">
+                        <ng-container *ngSwitchCase="'-'">{{
+                          i + 1
+                        }}</ng-container>
+                        <ng-container *ngSwitchCase="'name'">{{
+                          vendor.name
+                        }}</ng-container>
+                        <ng-container *ngSwitchCase="'company_name'">{{
+                          vendor.company_name
+                        }}</ng-container>
+                        <ng-container *ngSwitchCase="'mobile'"
+                          >{{ vendor.country_code }}
+                          {{ vendor.mobile }}</ng-container
+                        >
+                        <ng-container *ngSwitchCase="'email'">{{
+                          vendor.email
+                        }}</ng-container>
+                        <ng-container *ngSwitchCase="'address'">{{
+                          vendor.address
+                        }}</ng-container>
+                        <ng-container *ngSwitchCase="'gst_no'">{{
+                          vendor.gst_no
+                        }}</ng-container>
+                        <ng-container *ngSwitchCase="'document_path'">
+                          <a [href]="vendor.document_path" target="_blank">{{
+                            vendor.document_name ?? '-'
+                          }}</a>
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'action'">
+                          <button
+                            nz-button
+                            nzType="link"
+                            (click)="openEditModal(vendor)"
+                          >
+                            <i nz-icon nzType="edit"></i>
+                          </button>
+                        </ng-container>
+                      </ng-container>
+                    </td>
+                  </ng-container>
+                </tr>
+              </ng-template>
+            </tbody>
+          </nz-table>
+
+          <div class="noData" *ngIf="vendors.length == 0" style="width: 100%">
+            <img
+              class="noTableData"
+              src="./../../../../assets/noTableData.svg"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-vendor-form
+    [isVisible]="isVisible"
+    (closeModal)="handleModalClose()"
+    [contact]="selectedvendor"
+  >
+  </app-vendor-form>
+
+  <app-edit-vendor
+    [isVisible]="isModalVisible"
+    [vendor]="selectedvendor"
+    (onCancel)="isModalVisible = false"
+    (onSave)="handleVendorUpdate($event)"
+  >
+  </app-edit-vendor>
+</div>

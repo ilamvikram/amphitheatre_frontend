@@ -1,0 +1,100 @@
+.logo {
+  width: 120px;
+  height: 31px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 16px 30px 16px 0;
+  float: left;
+}
+
+.header-menu {
+  line-height: 64px;
+  display: flex;
+  justify-content: end;
+}
+
+.sider-menu {
+  height: 100%;
+  border-right: 0;
+}
+
+// .inner-layout {
+//   padding: 0 24px 24px;
+// }
+
+nz-breadcrumb {
+  margin: 16px 0;
+}
+
+nz-content {
+  background: #fff;
+  // padding: 24px;
+  min-height: 280px;
+}
+// Submenu Title - Default (Black)
+::ng-deep li[nz-submenu] > .ant-menu-submenu-title {
+  color: black !important;
+}
+
+// Submenu Title - On Hover (Red/Maroon)
+::ng-deep li[nz-submenu]:hover > .ant-menu-submenu-title {
+  color: #800000 !important; // or any red
+}
+
+
+// Submenu Title - When Open (Active)
+::ng-deep li[nz-submenu].ant-menu-submenu-open > .ant-menu-submenu-title {
+  color: #800000 !important;
+  font-weight: 400;
+}
+::ng-deep li[nz-submenu] > .ant-menu-submenu-title .ant-menu-submenu-arrow {
+  color: black !important;
+}
+
+/* Hover arrow color (red/maroon) */
+::ng-deep li[nz-submenu]:hover > .ant-menu-submenu-title .ant-menu-submenu-arrow {
+  color: #800000 !important;
+}
+
+/* Active/open arrow color (red/maroon) */
+::ng-deep li[nz-submenu].ant-menu-submenu-open > .ant-menu-submenu-title .ant-menu-submenu-arrow {
+  color: #800000 !important;
+}
+ 
+.nz-menu-item-selected {
+  background: var(
+    --theatreverse-booking-lovable-app-maroon,
+    linear-gradient(180deg, #800000 0%, #000 153.33%)
+  );
+  font-weight: 400;
+  color: rgba(203, 161, 81, 1); /* default color for selected item */
+}
+
+.nz-menu-item-selected:hover {
+  color:rgba(203, 161, 81, 1); /* ensures text remains white on hover */
+}
+
+::ng-deep li[nz-menu-item]:hover,
+::ng-deep li[nz-menu-item]:hover span, 
+::ng-deep li[nz-menu-item]:hover i {
+  color:rgba(203, 161, 81, 1) !important;
+  background: linear-gradient(180deg, #800000 0%, #000 153.33%);
+}
+:host {
+  display: block;
+  height: 100vh;
+  overflow: hidden; // OR overflow-y: auto if you want vertical scroll
+}
+
+nz-content {
+  overflow-y: scroll; /* Allows scrolling */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+
+  /* Optional fixed height for scroll area */
+  height: calc(100vh - 64px); // Adjust based on your header height
+}
+
+/* Chrome, Safari and Edge */
+nz-content::-webkit-scrollbar {
+  display: none;
+}

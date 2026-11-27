@@ -1,0 +1,164 @@
+<div class="container-m">
+  <div style="
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: auto;
+      padding: 20px;
+      gap: 20px;
+    ">
+    <div style="display: flex; width: 100%; height: 50px">
+      <div style="display: flex; flex-direction: column; width: 100%">
+        <span style="font-size: 25px; color:var(
+                --theatreverse-booking-lovable-app-burgundy,
+                var(--color-red-25, #800020)
+              );font-weight: 500;">Manage Calender</span>
+        <span style="font-size: 15px; color: rgb(129, 129, 129)">View and manage all amphithreatre Calender</span>
+      </div>
+    </div>
+
+    <div
+      style="width: 100%; height: 100%;display: flex;flex-direction: row;gap: 16px;background-color: white;border-radius: 10px;">
+      <div style="width: 80%; height: 100%">
+        <div class="calendar-wrapper">
+          <div class="calendar-header">
+            <div class="month-label" style="display: flex;width: 50%;justify-content: flex-start;">{{ viewDate | date :
+              "MMMM yyyy" }}</div>
+            <div style="display: flex;justify-content: flex-end;width: 50%;gap: 10px;padding: 5px;">
+              <!-- <i nz-icon nzType="double-left" (click)="previousYear()"></i> -->
+              <i nz-icon nzType="left" style="cursor: pointer" (click)="previousMonth()"></i>
+              <i nz-icon nzType="right" style="cursor: pointer" [class.disabled]="!canGoNext()"
+                (click)="nextMonth()"></i>
+              <!-- <i nz-icon nzType="double-right" (click)="nextYear()"></i> -->
+            </div>
+
+          </div>
+          <div class="calendar-grid">
+            <mwl-calendar-month-view [viewDate]="viewDate" [events]="calendarEvents" [refresh]="refresh"
+              [cellTemplate]="customCellTemplate">
+            </mwl-calendar-month-view>
+            <ng-template #customCellTemplate let-day="day">
+              <div class="cal-cell" [ngClass]="day.cssClass" *ngIf="day.date.getMonth() === viewDate.getMonth()">
+                <div class="date-number">{{ day.date | date: 'd' }}</div>
+                <div style="display: flex;justify-content: center;align-items: center;flex-direction: column   ;">
+                  <ng-container *ngIf="isFutureOrToday(day.date)">
+                    <ng-container *ngIf="isSlotBooked(day.date, 'morning') && isSlotBooked(day.date, 'evening')">
+                      <div class="booked-text">Full Day - Booked</div>
+                    </ng-container>
+
+                    <ng-container *ngIf="!isSlotBooked(day.date, 'morning') && !isSlotBooked(day.date, 'evening')">
+                      <div class="available-text">Full Day - Available</div>
+                    </ng-container>
+
+                    <ng-container *ngIf="isSlotBooked(day.date, 'morning') && !isSlotBooked(day.date, 'evening')">
+                      <div class="booked-text">Morning - Booked</div>
+                      <div class="available-text">Evening - Available</div>
+                    </ng-container>
+
+                    <ng-container *ngIf="!isSlotBooked(day.date, 'morning') && isSlotBooked(day.date, 'evening')">
+                      <div class="available-text">Morning - Available</div>
+                      <div class="booked-text">Evening - Booked</div>
+                    </ng-container>
+                  </ng-container>
+                </div>
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+<div class="bookingconte">
+     <div style="display: flex;position: sticky;margin-top: 8px;margin-bottom: 8px;"> 
+            <span style="font-weight: 600;color: rgb(160, 160, 160);font-size: 16px;margin-bottom: 1px;">Upcoming</span>
+          </div>
+          <hr style="margin-right: 8px;height: 1px;margin-bottom: 0cap;margin-top: 0cap;">
+      <div class="bookingview">
+        <div class="booking-section">
+       
+          <div style="margin-bottom: 10px;">
+            <span style="font-weight: 600;color: rgb(160, 160, 160);">Today</span>
+          </div>
+
+          <div *ngIf="todayBookings.length; else noToday">
+            <div class="card1" *ngFor="let booking of todayBookings">
+              <div
+                style="display: flex;flex-direction: row;width: 100%;justify-content: space-between;align-items: center;">
+                <span style="font-weight: bold; font-size: 16px;color: rgb(82, 76, 76);">{{ booking.name }}</span>
+                <span
+                  style="color: rgb(250, 5, 5); font-size: 12px;background-color: rgb(255, 239, 215);padding: 3px;border-radius: 5px;">{{booking.slot}}</span>
+              </div>
+
+              <div style="display: flex;flex-direction: row;align-items: center;width: 100%;gap: 10px;">
+                <span style="color: rgb(109, 109, 109); font-size: 12px;">{{ booking.start_date }}</span>
+                <span style="color: gray; font-size: 14px;">-</span>
+                <span style="color: rgb(109, 109, 109); font-size: 12px;">{{ booking.end_date }}</span>
+              </div>
+            </div>
+          </div>
+          <ng-template #noToday>
+            <div class="card1">
+              <span style="color: rgb(142, 142, 143);">No bookings for today</span>
+            </div>
+
+          </ng-template>
+        </div>
+
+        <div class="booking-section">
+          <div style="margin-bottom: 10px;">
+            <span style="font-weight: 600;color: rgb(160, 160, 160);">Tomorrow</span>
+          </div>
+          <div *ngIf="tomorrowBookings.length; else noTomorrow">
+            <div class="card1" *ngFor="let booking of tomorrowBookings">
+              <div
+                style="display: flex;flex-direction: row;width: 100%;justify-content: space-between;align-items: center;">
+                <span style="font-weight: bold; font-size: 16px;color: rgb(82, 76, 76);">{{ booking.name }}</span>
+                <span
+                  style="color: rgb(250, 5, 5); font-size: 12px;background-color: rgb(255, 239, 215);padding: 3px;border-radius: 5px;">{{booking.slot}}</span>
+              </div>
+
+              <div style="display: flex;flex-direction: row;align-items: center;width: 100%;gap: 10px;">
+                <span style="color: rgb(109, 109, 109); font-size: 12px;">{{ booking.start_date }}</span>
+                <span style="color: gray; font-size: 14px;">-</span>
+                <span style="color: rgb(109, 109, 109); font-size: 12px;">{{ booking.end_date }}</span>
+              </div>
+            </div>
+          </div>
+          <ng-template #noTomorrow>
+            <div class="card1">
+              <span style="color: rgb(142, 142, 143);">No bookings for tomorrow</span>
+            </div>
+          </ng-template>
+        </div>
+
+        <div class="booking-section">
+          <div style="margin-bottom: 10px;">
+            <span style="font-weight: 600;color: rgb(160, 160, 160);">Other Bookings</span>
+          </div>
+          <div *ngIf="otherBookings.length; else noOthers">
+            <div class="card1" *ngFor="let booking of otherBookings">
+              <div
+                style="display: flex;flex-direction: row;width: 100%;justify-content: space-between;align-items: center;">
+                <span style="font-weight: bold; font-size: 16px;color: rgb(82, 76, 76);">{{ booking.name }}</span>
+                <span
+                  style="color: rgb(250, 5, 5); font-size: 12px;background-color: rgb(255, 239, 215);padding: 3px;border-radius: 5px;">{{booking.slot}}</span>
+              </div>
+
+              <div style="display: flex;flex-direction: row;align-items: center;width: 100%;gap: 10px;">
+                <span style="color: rgb(109, 109, 109); font-size: 12px;">{{ booking.start_date }}</span>
+                <span style="color: gray; font-size: 14px;">-</span>
+                <span style="color: rgb(109, 109, 109); font-size: 12px;">{{ booking.end_date }}</span>
+              </div>
+            </div>
+          </div>
+          <ng-template #noOthers>
+            <div class="card1">
+              <span style="color: rgb(142, 142, 143);">No other bookings</span>
+            </div>
+          </ng-template>
+        </div>
+      </div>
+      </div>
+    </div>
+
+  </div>
+</div>

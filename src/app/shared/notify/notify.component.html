@@ -1,0 +1,21 @@
+<div style="display: flex; flex-direction: column; justify-content: space-between; width: 100%; min-height: 60px">
+  <div style="display: flex; flex-direction: row">
+    <div>
+      <div style="display: flex; margin-right: 2%; height: 22px; width: 22px; margin-top: 4px">
+        <img [src]="notificationData.status" alt="Notification Icon" width="22" height="22" />
+      </div>
+    </div>
+
+    <div style="display: flex; width: 100%; flex-direction: column; padding-left: 16px">
+      <div style="height: 32px; width: 314px; font-size: 16px; font-weight: 500; line-height: 32px">
+        {{ notificationData.info }}
+      </div>
+      <div style="width: 360px; font-size: 18px; font-weight: 400; line-height: 22px">
+        {{ notificationData.hint }}
+      </div>
+    </div>
+  </div>
+  <!-- <div style="display: flex; justify-content: flex-end" class="mt-2">
+     <customButton [label]="'Close'" (onClick)="close()" ></customButton>
+  </div> -->
+</div>

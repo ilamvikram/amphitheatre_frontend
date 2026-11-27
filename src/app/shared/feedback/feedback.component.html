@@ -1,0 +1,110 @@
+<nz-modal nzClassName="feedback-modal"
+  [(nzVisible)]="isVisible"
+  [nzFooter]="null"
+  [nzMaskClosable]="false"
+  [nzClosable]="false"
+>
+  <ng-container *nzModalContent>
+    <form [formGroup]="feedbackForm" novalidate>
+      <h5 class="text-center fw-bold mb-2" style="color: maroon">
+        Feedback Form
+      </h5>
+      <h6 class="text-center" style="color: rgb(68, 67, 67) !important">
+        We value your comments
+      </h6>
+      <div class="mb-3" style="gap: 10px">
+        <label style="font-size: 14px; margin-bottom: 5px">Name*</label>
+        <input
+          nz-input
+          formControlName="name"
+          (keypress)="onTextInput($event)"
+          placeholder="Enter your name"
+          autofocus
+          style="width: 100%; font-size: 14px; border-radius: 8px"
+          [ngClass]="{ 'is-invalid': isInvalid('name') }"
+        />
+        <div class="invalid-feedback" *ngIf="isInvalid('name')">
+          Enter the name(minimum of 3 letters).
+        </div>
+      </div>
+      <div class="mb-3" style="gap: 10px">
+        <label style="font-size: 14px; margin-bottom: 5px">Mobile No</label>
+        <input
+          nz-input
+          formControlName="mobile"
+          maxlength="10"
+          (keypress)="numberOnly($event)"
+          placeholder="Enter mobile no"
+          style="width: 100%; font-size: 14px; border-radius: 8px"
+          [ngClass]="{ 'is-invalid': isInvalid('mobile') }"
+        />
+        <div class="invalid-feedback" *ngIf="isInvalid('mobile')">
+          Enter a valid mobile no.
+        </div>
+      </div>
+      <div class="mb-3" style="gap: 10px">
+        <label style="font-size: 14px; margin-bottom: 5px">Email ID</label>
+        <input
+          nz-input
+          formControlName="email"
+          placeholder="example@gmail.com"
+          style="width: 100%; font-size: 14px; border-radius: 8px"
+          [ngClass]="{ 'is-invalid': isInvalid('email') }"
+        />
+        <div class="invalid-feedback" *ngIf="isInvalid('email')">
+          Enter a valid email id.
+        </div>
+      </div>
+      <div class="mb-3">
+        <label style="font-size: 14px; margin-bottom: 5px; display: block">
+          Comments*
+        </label>
+        <textarea
+          style="border-radius: 8px"
+          nz-input
+          maxlength="200"
+          placeholder="Write here(Max of 200 Letters)..."
+          formControlName="message"
+          [ngClass]="{ 'is-invalid': isInvalid('message') }"
+          (input)="limitLines($event)"
+        ></textarea>
+        <div class="invalid-feedback" *ngIf="isInvalid('message')">
+          Enter the feedback(minimum 3 letters).
+        </div>
+      </div>
+
+      <div>
+        <label style="font-size: 14px; display: block; margin-bottom: 4px">
+          Rate your experience*
+        </label>
+        <nz-rate
+          formControlName="rating"
+          style="font-size: 22px; color: grey !important"
+          [ngClass]="{ 'is-invalid': isInvalid('rating') }"
+        ></nz-rate>
+        <div class="invalid-feedback" *ngIf="isInvalid('rating')">
+          Fill the rating(minimum 1 star).
+        </div>
+      </div>
+    </form>
+
+    <div style="display: flex; justify-content: end; gap: 20px">
+      <button
+        nz-button
+        type="button"
+        class="custom-cancel"
+        (click)="handleCancel()"
+      >
+        Cancel
+      </button>
+      <button
+        nz-button
+        [nzType]="'primary'"
+        class="custom-ok"
+        (click)="submitFeedback()"
+      >
+        Submit
+      </button>
+    </div>
+  </ng-container>
+</nz-modal>

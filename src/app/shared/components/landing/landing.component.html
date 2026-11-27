@@ -1,0 +1,1417 @@
+<!-- Hero Section -->
+<div style="height: 100vh" class="scroll-container">
+  <section
+    id="home"
+    *ngIf="showContent == true"
+    class="position-relative text-center text-light d-flex flex-column align-items-center justify-content-center min-vh-100"
+    style="
+      background: url('../../../../assets/blog/rows-red-seats-theater.jpg')
+        center/cover no-repeat;
+    "
+  >
+    <nav
+      id="navbar"
+      class="navbar navbar-expand-lg fixed-top"
+      [ngClass]="{
+        'navbar-dark bg-transparent':
+          !isScrolled && isNavbarCollapsed && !isMobileView,
+        'navbar-light bg-light':
+          (isScrolled || !isNavbarCollapsed) && !isMobileView,
+        'navbar-white bg-white': isMobileView
+      }"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold">
+          <!-- <i class="bi bi-ticket-perforated"></i> TheatreVerse -->
+          <img
+            src="../../../../assets/blog/Logo-login.svg"
+            style="height: 50px"
+          />
+        </a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          (click)="toggleNavbar()"
+          aria-controls="navbarNav"
+          aria-expanded="!isNavbarCollapsed"
+          aria-label="Toggle navigation"
+        >
+          <i class="bi bi-list"></i>
+        </button>
+
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          [ngClass]="{ show: !isNavbarCollapsed }"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item w-100 text-end d-lg-none">
+              <i
+                class="bi bi-x-lg fs-6 fw-bolder"
+                style="cursor: pointer; color: red"
+                (click)="closeNavbar()"
+              ></i>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                [class.active]="activeSection === 'home'"
+                (click)="scrollToSection('home'); closeNavbar()"
+                >Home</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                [class.active]="activeSection === 'events'"
+                (click)="scrollToSection('events'); closeNavbar()"
+                >Events</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                [class.active]="activeSection === 'about'"
+                (click)="scrollToSection('about'); closeNavbar()"
+                >About Us</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                [class.active]="activeSection === 'contact'"
+                (click)="scrollToSection('contact'); closeNavbar()"
+                >Contact</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div
+      class="container book mt-5 d-flex flex-column justify-content-center align-items-center"
+      *ngIf="showContent"
+    >
+      <h1
+        class="fw-bold text-center display-6 display-md-5 display-lg-4 display-xl-2 slide-in-right"
+      >
+        Book Your Next Event at Our Spectacular Amphitheater
+      </h1>
+
+      <p class="lead fw-500 text-center slide-in-right">
+        Experience unparalleled ambiance with state-of-the-art facilities
+      </p>
+    </div>
+
+    <div class="container mt-5" *ngIf="showContent == true">
+      <div class="cards shadow-lg p-4 mx-auto book" style="max-width: 850px">
+        <h4 class="text-center fw-900 mb-4">Find Your Perfect Event Space</h4>
+        <form [formGroup]="checkForm" class="row g-3" autocomplete="off">
+          <div class="col-md-3">
+            <label class="form-label">Start Date*</label>
+            <nz-date-picker
+              class="form-control"
+              formControlName="start_date"
+              nzFormat="yyyy-MM-dd"
+              [nzDisabledDate]="disabledDate"
+              nzPlaceHolder="Select Date"
+              [nzInputReadOnly]="true"
+            ></nz-date-picker>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">End Date</label>
+            <nz-date-picker
+              class="form-control"
+              formControlName="end_date"
+              nzFormat="yyyy-MM-dd"
+              [nzDisabledDate]="disabledDate2"
+              nzPlaceHolder="Select Date"
+              [nzInputReadOnly]="true"
+            ></nz-date-picker>
+          </div>
+
+          <div class="col-md-3">
+            <label for="participants" class="form-label">Expected Guests</label>
+            <nz-select
+              class="form-select"
+              formControlName="participants"
+              nzPlaceHolder="counts"
+              [nzDropdownMatchSelectWidth]="false"
+              [nzBackdrop]="true"
+              [nzPlacement]="'bottomLeft'"
+              [nzDropdownStyle]="dropdownStyle"
+            >
+              <!-- <nz-option [nzValue]="null" [nzLabel]="select"></nz-option> -->
+              <nz-option
+                *ngFor="let count of participantOptions"
+                [nzValue]="count.value"
+                [nzLabel]="count.label"
+              ></nz-option>
+            </nz-select>
+          </div>
+
+          <div class="col-md-3">
+            <label for="eventType" class="form-label">Event Type</label>
+            <nz-select
+              class="form-select"
+              formControlName="event_type"
+              nzPlaceHolder="Select type"
+              [nzDropdownMatchSelectWidth]="false"
+              [nzBackdrop]="true"
+              [nzPlacement]="'bottomLeft'"
+              [nzDropdownStyle]="dropdownStyle"
+            >
+              <nz-option
+                *ngFor="let type of eventTypes"
+                [nzValue]="type.value"
+                [nzLabel]="type.label"
+              >
+              </nz-option>
+            </nz-select>
+          </div>
+          <div class="col-md-12 text-center">
+            <button
+              class="btn btn-dange px-4"
+              [disabled]="!checkForm.valid"
+              (click)="onCheck()"
+            >
+              Search Availability
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Highlights Part -->
+  <section class="video" *ngIf="showContent == true">
+    <!-- <app-video class="bg-video"></app-video> -->
+    <video
+      width="100%"
+      height="30%"
+      class="bg-video"
+      loop
+      muted
+      autoplay
+      style="
+        filter: hue-rotate(320deg) saturate(200%) brightness(0.7) contrast(1.5);
+      "
+      oncanplay="this.play()"
+      onloadedmetadata="this.muted = true"
+    >
+      <source
+        src="../../../../assets/videos/0_Dots_Lights_3840x2160.mp4"
+        type="video/mp4"
+      />
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="KeyHighlights book cardss pt-3 pb-3">
+      <h2 class="text-center fw-bold text-white mb-4">
+        Key Highlights &amp; Features
+      </h2>
+      <p class="text-center text-white mb-5">
+        Our amphitheater offers state-of-the-art facilities that make your event
+        truly spectacular.
+      </p>
+
+      <div class="container mt-4 position-relative">
+        <div class="d-flex align-items-center justify-content-flex-start">
+          <span
+            (click)="currentIndex !== 0 && prevPage()"
+            [style.cursor]="currentIndex === 0 ? 'not-allowed' : 'pointer'"
+            class="bi bi-chevron-left fs-4 text-white fw-bolder"
+            [title]="currentIndex === 0 ? 'No previous items' : 'Previous'"
+          ></span>
+
+          <!-- <div
+            class="row overflow-hidden g-4 d-flex mx-3"
+            data-aos="fade-up"
+            data-aos-delay="300"
+          > -->
+          <div class="row overflow-hidden g-4 d-flex mx-3">
+            <div
+              class="feature-carousel col-12 col-sm-6 col-md-4 col-lg-2 flex-grow-1"
+              *ngFor="let feature of paginatedFeatures"
+            >
+              <div
+                class="feature-card card h-100 text-center shadow-sm rounded"
+                style="background-color: #f9f1e1"
+              >
+                <div class="mb-3">
+                  <i class="bi {{ feature.icon }}" style="font-size: 2rem"></i>
+                </div>
+                <h5 class="card-title fw-bold">{{ feature.title }}</h5>
+                <p class="card-text">{{ feature.description }}</p>
+              </div>
+            </div>
+          </div>
+
+          <span
+            (click)="
+              currentIndex + itemsPerPage < features.length && nextPage()
+            "
+            [style.cursor]="
+              currentIndex + itemsPerPage >= features.length
+                ? 'not-allowed'
+                : 'pointer'
+            "
+            class="bi bi-chevron-right text-white fs-4 fw-bolder"
+          ></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Event Gallery Part -->
+  <section class="video" id="events" *ngIf="showContent == true">
+    <!-- <app-video class="bg-video"></app-video> -->
+    <video
+      width="100%"
+      height="30%"
+      class="bg-video"
+      loop
+      muted
+      autoplay
+      style="
+        filter: hue-rotate(320deg) saturate(200%) brightness(0.7) contrast(1.5);
+      "
+      oncanplay="this.play()"
+      onloadedmetadata="this.muted = true"
+    >
+      <source
+        src="../../../../assets/videos/0_Dots_Lights_3840x2160.mp4"
+        type="video/mp4"
+      />
+      Your browser does not support the video tag.
+    </video>
+
+    <div
+      *ngIf="imageViewgallery"
+      class="events"
+      [ngClass]="{
+        'btn-outline-light': !isScrolled,
+        'btn-outline-primary': isScrolled
+      }"
+    >
+      <div class="container book text-center mt-4">
+        <h2 class="fw-bold text-white">Event Gallery</h2>
+        <p class="text-white" style="margin-bottom: 20px">
+          Take a look at some of the spectacular events hosted at our
+          amphitheater
+        </p>
+
+        <div
+          *ngIf="imageChunks.length != 0"
+          id="eventGalleryCarousel"
+          class="carousel slide"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-inner">
+            <div
+              *ngFor="let chunk of imageChunks; let first = first"
+              class="carousel-item"
+              [ngClass]="{ active: first }"
+            >
+              <div class="row" style="justify-content: center;">
+                <div class="col-md-4 mb-3" *ngFor="let item of chunk">
+                  <div
+                    *ngIf="item.image"
+                    class="overflow-hidden position-relative image-container"
+                  >
+                    <img
+                      [src]="item.image"
+                      class="d-block w-100 img-fluid gallery-image"
+                      alt="Gallery Image"
+                    />
+                    <div
+                      class="position-absolute top-50 start-50 translate-middle d-flex flex-column justify-content-center align-items-center w-100 h-100"
+                      style="background-color: rgba(0, 0, 0, 0.4)"
+                    >
+                      <h5 class="text-white mb-2">
+                        {{ item.fullObject.event_type }}
+                      </h5>
+                      <button
+                        class="btn btn-dange mx-auto"
+                        (click)="onImageClick(item.fullObject)"
+                      >
+                        <nz-icon nzType="eye" nzTheme="outline"></nz-icon>
+                        View Gallery
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Navigation Arrows -->
+          <button
+            *ngIf="imageObjects.length > 6"
+            style="width: 0%"
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#eventGalleryCarousel"
+            data-bs-slide="prev"
+          >
+            <span>
+              <i class="bi bi-arrow-left-circle fs-1 text-white d-block"></i
+            ></span>
+          </button>
+          <button
+            *ngIf="imageObjects.length > 6"
+            style="width: 0%"
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#eventGalleryCarousel"
+            data-bs-slide="next"
+          >
+            <span>
+              <i
+                class="bi bi-arrow-right-circle fs-1 text-white ms-lg-5 d-block"
+              ></i
+            ></span>
+          </button>
+        </div>
+        <div *ngIf="imageChunks.length == 0">
+          <p class="text-center text-light">No more gallery</p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      *ngIf="!imageViewgallery"
+      id="missionCarousel2"
+      class="carousel slide recom"
+      data-bs-ride="carousel"
+    >
+      <h5 class="text-center text-light">{{ event_name ?? "-" }}</h5>
+      <div class="carousel-inner cards_abouts">
+        <div
+          class="carousel-item"
+          *ngFor="let image of arrayImages; let i = index"
+          [class.active]="i === 0"
+        >
+          <img [src]="image" class="d-block w-100" style="max-height: 60vh" />
+        </div>
+      </div>
+
+      <div class="mt-3 text-center">
+        <button
+          style="margin-left: 65%"
+          class="btn btn-primary"
+          (click)="handleBack()"
+        >
+          Back
+        </button>
+      </div>
+
+      <!-- Carousel Controls -->
+      <button
+        *ngIf="arrayImages.length > 1"
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#missionCarousel2"
+        data-bs-slide="prev"
+      >
+        <span>
+          <i class="bi bi-arrow-left-circle fs-1 text-white d-block"></i>
+        </span>
+      </button>
+      <button
+        *ngIf="arrayImages.length > 1"
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#missionCarousel2"
+        data-bs-slide="next"
+      >
+        <span>
+          <i class="bi bi-arrow-right-circle fs-1 text-white d-block"></i>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- What Our Clients Say Section -->
+  <section class="video" *ngIf="showContent == true && feedObjects.length > 0">
+    <!-- <app-video class="bg-video"></app-video> -->
+    <video
+      width="100%"
+      height="30%"
+      class="bg-video"
+      loop
+      muted
+      autoplay
+      style="
+        filter: hue-rotate(320deg) saturate(200%) brightness(0.7) contrast(1.5);
+      "
+      oncanplay="this.play()"
+      onloadedmetadata="this.muted = true"
+    >
+      <source
+        src="../../../../assets/videos/0_Dots_Lights_3840x2160.mp4"
+        type="video/mp4"
+      />
+      Your browser does not support the video tag.
+    </video>
+    <div class="testimonial">
+      <div class="container book my-5">
+        <h2 class="text-center fw-bold text-white mb-4">
+          What Our Clients Say
+        </h2>
+        <div
+          #feedbackCarousel
+          *ngIf="feedChunks.length > 0"
+          id="feedbackCarousel"
+          class="carousel slide"
+          data-bs-ride="carousel"
+        >
+          <div class="carousel-inner" style="padding: 50px !important">
+            <div
+              *ngFor="let chunk of feedChunks; let first = first"
+              class="carousel-item"
+              [ngClass]="{ active: first }"
+            >
+              <div class="row" style="justify-content: center;">
+                <div class="col-md-4" *ngFor="let testimonial of chunk">
+                  <div
+                    class="card p-3 shadow-sm d-flex flex-column h-100"
+                    style="background-color: #f9f1e1"
+                  >
+                    <div class="d-flex align-items-center">
+                      <ng-container
+                        *ngFor="
+                          let star of getStars(testimonial.feedObject.rating);
+                          let i = index
+                        "
+                      >
+                        <i class="bi" [ngClass]="star"></i>
+                      </ng-container>
+                    </div>
+                    <p
+                      class="mt-2 flex-grow-1"
+                      style="font-size: 10px !important"
+                    >
+                      {{ testimonial.feedObject.message }}
+                    </p>
+                    <div class="mt-auto">
+                      <h6 class="fw-bold">{{ testimonial.feedObject.name }}</h6>
+                      <p class="text-muted small">
+                        {{ testimonial.feedObject.email }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-indicators position-static">
+            <button
+              *ngFor="let chunk of feedChunks; let i = index"
+              type="button"
+              data-bs-target="#feedbackCarousel"
+              [attr.data-bs-slide-to]="i"
+              [class.active]="i === 0"
+              [attr.aria-current]="i === 0 ? 'true' : null"
+              [attr.aria-label]="'Slide ' + (i + 1)"
+            ></button>
+          </div>
+
+          <button
+            *ngIf="feedObjects.length > 3"
+            style="width: 0%"
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#feedbackCarousel"
+            data-bs-slide="prev"
+          >
+            <span>
+              <i class="bi bi-arrow-left-circle fs-1 text-white d-block"></i>
+            </span>
+          </button>
+          <button
+            *ngIf="feedObjects.length > 3"
+            style="width: 0%"
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#feedbackCarousel"
+            data-bs-slide="next"
+          >
+            <span>
+              <i class="bi bi-arrow-right-circle fs-1 text-white d-block"></i>
+            </span>
+          </button>
+        </div>
+
+        <div *ngIf="feedChunks.length == 0">
+          <p style="color: white">No more Feedback</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recommended Vendors Part -->
+  <section class="video" *ngIf="showContent == true">
+    <!-- <app-video class="bg-video"></app-video> -->
+    <video
+      width="100%"
+      height="30%"
+      class="bg-video"
+      loop
+      muted
+      autoplay
+      style="
+        filter: hue-rotate(320deg) saturate(200%) brightness(0.7) contrast(1.5);
+      "
+      oncanplay="this.play()"
+      onloadedmetadata="this.muted = true"
+    >
+      <source
+        src="../../../../assets/videos/0_Dots_Lights_3840x2160.mp4"
+        type="video/mp4"
+      />
+      Your browser does not support the video tag.
+    </video>
+    <div class="recom">
+      <div class="container book py-5">
+        <h2 class="text-center fw-bold mb-3 text-white">Recommended Vendors</h2>
+        <p class="text-center text-white" style="margin-bottom: 25px">
+          Partner with our trusted vendors for a seamless and exceptional event
+          experience
+        </p>
+        <div
+          class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-5 g-4"
+        >
+          <div class="col" *ngFor="let vendor of vendors">
+            <div
+              class="card h-100 p-4 shadow-sm bg-light d-flex flex-column"
+              style="background-color: #f9f1e1 !important"
+            >
+              <div class="flex-grow-1">
+                <div class="mb-3 d-flex justify-content-flex-start">
+                  <i class="bi {{ vendor.icon }} fs-2"></i>
+                </div>
+                <h5 class="fw-bold d-flex justify-content-flex-start">
+                  {{ vendor.title }}
+                </h5>
+                <p class="text-muted d-flex justify-content-flex-start">
+                  {{ vendor.description }}
+                </p>
+                <ul class="list-unstyled text-start small">
+                  <li *ngFor="let item of vendor.services">
+                    {{ item }}
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div
+            class="d-flex flex-column align-self-center justify-content-center w-100 w-md-50 px-3"
+          >
+            <p class="text-white text-center text-wrap">
+              Share your details to know more about our vendors
+            </p>
+            <button
+              class="btn btn-dange mx-auto w-40"
+              (click)="scrollToSection('contact'); closeNavbar()"
+            >
+              Register
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us Component -->
+  <section class="video" id="about" *ngIf="showContent == true">
+    <!-- <app-video class="bg-video"></app-video> -->
+    <video
+      width="100%"
+      height="30%"
+      class="bg-video"
+      loop
+      muted
+      autoplay
+      style="
+        filter: hue-rotate(320deg) saturate(200%) brightness(0.7) contrast(1.5);
+      "
+      oncanplay="this.play()"
+      onloadedmetadata="this.muted = true"
+    >
+      <source
+        src="../../../../assets/videos/0_Dots_Lights_3840x2160.mp4"
+        type="video/mp4"
+      />
+      Your browser does not support the video tag.
+    </video>
+
+    <div
+      id="missionCarousel"
+      class="carousel slide recom"
+      data-bs-ride="carousel"
+    >
+      <div class="carousel-inner cards_about">
+        <div class="carousel-item active">
+          <div class="row justify-content-center text-center">
+            <div class="col-md-5 p-4">
+              <h5 class="fw-bold">Our Mission</h5>
+              <p class="fst-italic">
+                To provide a purpose-driven platform where every voice,
+                performance, and idea can take center stage — with
+                infrastructure that empowers, ambiance that inspires, and
+                service that supports meaningful human connection.
+              </p>
+            </div>
+            <div class="col-md-5 p-4">
+              <h5 class="fw-bold">Our Vision</h5>
+              <p class="fst-italic">
+                To become the region's most sought-after creative and cultural
+                venue — a blank canvas where diverse stories, talents, and
+                communities come together to create unforgettable experiences
+                that leave a lasting impact.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <div class="text-center p-4">
+            <h5 class="fw-bold mb-3">The Stage is Set — Are You Ready?</h5>
+            <p class="fst-italic">
+              Blank Stage features a state-of-the-art 350-seater amphitheater...
+            </p>
+            <ul
+              class="list-unstyled d-flex flex-column justify-content-center text-center"
+            >
+              <li>
+                <span class="me-2 fw-bold">&#9679;</span>Live Performances &
+                Music Gigs
+              </li>
+              <li>
+                <span class="me-2 fw-bold">&#9679;</span>Theatre Productions &
+                Dance Shows
+              </li>
+              <li>
+                <span class="me-2 fw-bold">&#9679;</span>Comedy Shows & Spoken
+                Word Nights
+              </li>
+              <li>
+                <span class="me-2 fw-bold">&#9679;</span>Town Hall Meetings &
+                Conferences
+              </li>
+              <li>
+                <span class="me-2 fw-bold">&#9679;</span>Networking Events &
+                Panel Discussions
+              </li>
+              <li>
+                <span class="me-2 fw-bold">&#9679;</span>Workshops, Launches,
+                and Ideation Summits
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="carousel-item">
+          <h5 class="fw-bold text-center">
+            Where Your Vision Takes Center Stage
+          </h5>
+          <div class="row align-items-center p-4">
+            <div class="col-md-6 mb-3">
+              <img
+                src="../../../../assets/blog/blog-hero-2.webp"
+                class="img-fluid rounded"
+                alt="Vision Image"
+              />
+            </div>
+            <div class="col-md-6 text-center text-md-start">
+              <p class="fst-italic">
+                Welcome to Blank Stage, a purpose-built amphitheater designed to
+                bring your ideas, performances, and celebrations to life. With a
+                seating capacity of 350, our venue offers the perfect blend of
+                grandeur and intimacy - ideal of cultural showcases, corporate
+                events, workshops, performances, and unforgettable community
+                gatherings.
+              </p>
+              <p class="fst-italic">
+                At Blank Stage, we believe that every great event begins with a
+                blank canvas. And we've built a space where you paint the story
+                - with your energy, creativity, and purpose.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carousel Indicators (moved to bottom, full-width centered) -->
+      <div class="d-flex justify-content-center mt-3">
+        <div class="carousel-indicators position-static">
+          <button
+            type="button"
+            data-bs-target="#missionCarousel"
+            data-bs-slide-to="0"
+            class="active"
+            aria-current="true"
+            aria-label="Slide 1"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#missionCarousel"
+            data-bs-slide-to="1"
+            aria-label="Slide 2"
+          ></button>
+          <button
+            type="button"
+            data-bs-target="#missionCarousel"
+            data-bs-slide-to="2"
+            aria-label="Slide 3"
+          ></button>
+        </div>
+      </div>
+
+      <!-- Carousel Controls -->
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#missionCarousel"
+        data-bs-slide="prev"
+      >
+        <span>
+          <i class="bi bi-arrow-left-circle fs-1 text-white d-block"></i>
+        </span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#missionCarousel"
+        data-bs-slide="next"
+      >
+        <span>
+          <i class="bi bi-arrow-right-circle fs-1 text-white d-block"></i>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- contacts part -->
+  <section
+    class="video"
+    id="contact"
+    *ngIf="contact === true || contact === false"
+  >
+    <!-- <app-video class="bg-video"></app-video> -->
+    <video
+      width="100%"
+      height="30%"
+      class="bg-video"
+      loop
+      muted
+      autoplay
+      style="
+        filter: hue-rotate(320deg) saturate(200%) brightness(0.7) contrast(1.5);
+      "
+      oncanplay="this.play()"
+      onloadedmetadata="this.muted = true"
+    >
+      <source
+        src="../../../../assets/videos/0_Dots_Lights_3840x2160.mp4"
+        type="video/mp4"
+      />
+      Your browser does not support the video tag.
+    </video>
+    <div class="contact">
+      <div
+        class="container py-5 book d-flex justify-content-center align-items-center min-vh-100 bg-transparent text-white"
+      >
+        <div
+          class="cont bg-white text-dark rounded-4 p-3 shadow-lg"
+          style="max-width: 600px; width: 100%"
+        >
+          <h4 class="text-center fw-bold mb-2" *ngIf="!checkFormData">
+            Contact Us
+          </h4>
+          <h4 class="text-center fw-bold mb-2" *ngIf="checkFormData">
+            Slots available on your preferred date
+          </h4>
+          <p class="text-center mb-2">
+            Share your details here our Admin will help you for Booking.
+          </p>
+
+          <form [formGroup]="contactForm" class="p-2" autocomplete="off">
+            <div class="mb-3">
+              <label for="name" class="form-label">Name*</label>
+              <input
+                nz-input
+                type="text"
+                maxlength="30"
+                placeholder="Name"
+                (keypress)="onTextInput($event)"
+                formControlName="name"
+                [ngClass]="{ 'is-invalid': isInvalid('name') }"
+              />
+              <div class="invalid-feedback" *ngIf="isInvalid('name')">
+                Name is required.
+              </div>
+            </div>
+
+            <div class="row mb-3 align-items-end">
+              <div class="col-6 col-md-4 col-lg-3">
+                <label for="country_code" class="form-label"
+                  >Country Code*</label
+                >
+                <nz-select
+                  nzPlaceHolder="Code"
+                  formControlName="country_code"
+                  (ngModelChange)="onCountryChange($event)"
+                  [ngClass]="{ 'is-invalid': isInvalid('country_code') }"
+                  class="w-100"
+                  id="country_code"
+                >
+                  <nz-option
+                    *ngFor="let country of countrycd"
+                    [nzValue]="country.dial_code"
+                    [nzLabel]="country.code + ' (' + country.dial_code + ')'"
+                  >
+                  </nz-option>
+                </nz-select>
+                <div class="invalid-feedback" *ngIf="isInvalid('country_code')">
+                  Country code is required.
+                </div>
+              </div>
+
+              <div class="col-6 col-md-8 col-lg-9">
+                <label for="mobile" class="form-label">Mobile No*</label>
+                <input
+                  nz-input
+                  maxlength="15"
+                  minlength="7"
+                  (keypress)="numberOnly($event)"
+                  placeholder="Mobile No."
+                  formControlName="mobile"
+                  (input)="
+                    onPhoneNumberInput(
+                      $event,
+                      contactForm.get('country_code')?.value ?? ''
+                    )
+                  "
+                  [ngClass]="{ 'is-invalid': isInvalid('mobile') }"
+                />
+              </div>
+              <span *ngIf="isInvalid('mobile')">
+                Enter a valid mobile number.
+              </span>
+            </div>
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Email ID*</label>
+              <input
+                nz-input
+                type="email"
+                placeholder="Email ID"
+                formControlName="email"
+                [ngClass]="{ 'is-invalid': isInvalid('email') }"
+              />
+              <div class="invalid-feedback" *ngIf="isInvalid('email')">
+                Enter a valid email id.
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col">
+                <label for="eventType" class="form-label">Event Type</label>
+                <nz-select
+                  class="form-select"
+                  formControlName="event_type"
+                  nzPlaceHolder="Select type"
+                  [nzDropdownMatchSelectWidth]="false"
+                  [nzBackdrop]="true"
+                  [nzPlacement]="'bottomLeft'"
+                  [nzDropdownStyle]="dropdownStyle"
+                >
+                  <nz-option
+                    *ngFor="let type of eventTypes"
+                    [nzValue]="type.value"
+                    [nzLabel]="type.label"
+                  >
+                  </nz-option>
+                </nz-select>
+              </div>
+              <div class="col">
+                <label for="participants" class="form-label"
+                  >Expected Guests</label
+                >
+                <nz-select
+                  class="form-select"
+                  formControlName="participants"
+                  nzPlaceHolder="counts"
+                  [nzDropdownMatchSelectWidth]="false"
+                  [nzBackdrop]="true"
+                  [nzPlacement]="'bottomLeft'"
+                  [nzDropdownStyle]="dropdownStyle"
+                >
+                  <nz-option
+                    *ngFor="let count of participantOptions"
+                    [nzValue]="count.value"
+                    [nzLabel]="count.label"
+                  ></nz-option>
+                </nz-select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="slot" class="form-label">Slot</label>
+              <nz-select
+                class="form-select"
+                formControlName="slot"
+                nzPlaceHolder="Select Slot"
+                [nzDropdownMatchSelectWidth]="false"
+                [nzBackdrop]="true"
+                [nzPlacement]="'bottomLeft'"
+                [nzDropdownStyle]="dropdownStyle"
+              >
+                <nz-option
+                  *ngFor="let slot of slotOptions"
+                  [nzValue]="slot.value"
+                  [nzLabel]="slot.label"
+                  [nzDropdownMatchSelectWidth]="false"
+                  [nzBackdrop]="true"
+                  [nzPlacement]="'bottomLeft'"
+                  [nzDropdownStyle]="dropdownStyle"
+                >
+                </nz-option>
+              </nz-select>
+            </div>
+
+            <div class="d-flex align-items-start">
+              <p class="mt-2 mb-3">
+                <input
+                  style="cursor: pointer"
+                  type="checkbox"
+                  id="acceptTerms"
+                  formControlName="acceptedTerms"
+                  class="mt-2"
+                  [ngClass]="{
+                    'border border-danger':
+                      contactForm.get('acceptedTerms')?.invalid &&
+                      contactForm.get('acceptedTerms')?.touched
+                  }"
+                />
+                By clicking this button, you are accepting our
+                <span
+                  (click)="termsOk()"
+                  class="text-danger"
+                  style="text-decoration: underline; cursor: pointer"
+                >
+                  terms & conditions
+                </span>
+              </p>
+            </div>
+
+            <div class="d-flex justify-content-end gap-2">
+              <button
+                *ngIf="checkFormData"
+                type="button"
+                class="btn btn-outline-danger"
+                (click)="onCancel()"
+              >
+                Back
+              </button>
+              <button
+                #submitBtn
+                (click)="handleSubmit(submitBtn)"
+                class="btn btn-dange"
+                type="button"
+                [attr.data-bs-toggle]="
+                  contactForm.get('acceptedTerms')?.invalid ? 'tooltip' : null
+                "
+                [attr.data-bs-placement]="'top'"
+                [attr.title]="
+                  contactForm.get('acceptedTerms')?.invalid
+                    ? 'Please accept terms & conditions'
+                    : null
+                "
+              >
+                Send Request
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Part -->
+  <section class="video" *ngIf="showContent == true">
+    <!-- <app-video class="bg-video"></app-video> -->
+    <video
+      width="100%"
+      height="30%"
+      class="bg-video"
+      loop
+      muted
+      autoplay
+      style="
+        filter: hue-rotate(320deg) saturate(200%) brightness(0.7) contrast(1.5);
+      "
+      oncanplay="this.play()"
+      onloadedmetadata="this.muted = true"
+    >
+      <source
+        src="../../../../assets/videos/0_Dots_Lights_3840x2160.mp4"
+        type="video/mp4"
+      />
+      Your browser does not support the video tag.
+    </video>
+    <div
+      class="footer"
+      style="scroll-margin-top: 50px"
+      style="width: 100%; background-color: transparent !important"
+    >
+      <div class="container py-5">
+        <!-- TheatreVerse Contact Part -->
+        <footer class="mt-5 py-3">
+          <div class="row book">
+            <div
+              class="col-md-4"
+              style="padding-right: 10px; padding-left: 10px"
+            >
+              <h5 class="fw-bold texty">
+                <!-- <i class="bi bi-ticket-perforated"></i> TheatreVerse -->
+                <img
+                  src="../../../../assets/blog/Logo-login.svg"
+                  style="height: 40px; width: 200px"
+                />
+              </h5>
+              <p class="text-white">
+                Experience the magic of live performances at our
+                state-of-the-art amphitheater. Perfect for concerts, theater
+                productions, conferences, and more.
+              </p>
+              <div class="d-flex gap-3" style="margin-bottom: 20px">
+                <a href="https://www.facebook.com/yourpage" target="_blank">
+                  <i
+                    class="bi bi-facebook text-white"
+                    style="cursor: pointer"
+                  ></i>
+                </a>
+                <a href="https://www.instagram.com/yourpage" target="_blank">
+                  <i
+                    class="bi bi-instagram text-white"
+                    style="cursor: pointer"
+                  ></i>
+                </a>
+                <a href="https://twitter.com/yourpage" target="_blank">
+                  <i
+                    class="bi bi-twitter text-white"
+                    style="cursor: pointer"
+                  ></i>
+                </a>
+                <a href="https://www.youtube.com/yourchannel" target="_blank">
+                  <i
+                    class="bi bi-youtube text-white"
+                    style="cursor: pointer"
+                  ></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="col-md-4 text-center">
+              <h6 class="fw-bolder texty">Quick Links</h6>
+              <ul class="list-unstyled">
+                <li>
+                  <a href="#" class="text-decoration-none text-dark"
+                    >About Us</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="text-decoration-none text-dark"
+                    >Upcoming Events</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="text-decoration-none text-dark">Gallery</a>
+                </li>
+                <li>
+                  <a href="#" class="text-decoration-none text-dark"
+                    >My Bookings</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="text-decoration-none text-dark">FAQs</a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- <div class="col-md-3">
+              <h6 class="fw-bolder texty">Resources</h6>
+              <ul class="list-unstyled">
+                <li>
+                  <a href="#" class="text-decoration-none text-dark"
+                    >Blog & Articles</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="text-decoration-none text-dark"
+                    >Approved Vendors</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="text-decoration-none text-dark"
+                    >Venue Specifications</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="text-decoration-none text-dark"
+                    >Terms & Conditions</a
+                  >
+                </li>
+                <li>
+                  <a href="#" class="text-decoration-none text-dark"
+                    >Privacy Policy</a
+                  >
+                </li>
+              </ul>
+            </div> -->
+
+            <div class="col-md-4 text-center">
+              <h6 class="fw-bolder texty">Contact Us</h6>
+              <p class="text-white">
+                <i class="bi bi-telephone"></i> +1 (555) 123-4567
+              </p>
+              <p class="text-white">
+                <i class="bi bi-envelope"></i> infogmail.com
+              </p>
+              <p class="text-white">
+                <i class="bi bi-geo-alt"></i> 123 Performance Drive, NY 10001
+              </p>
+            </div>
+          </div>
+          <div
+            class="d-flex flex-column align-self-center justify-content-center w-100 w-md-50 px-3"
+          >
+            <p class="text-white text-center text-wrap">Help us to Improve</p>
+            <button
+              class="btn btn-dange mx-auto w-40"
+              (click)="openBookingForm()"
+            >
+              Share Your Feedback
+            </button>
+          </div>
+          <a
+            href="/#home"
+            id="scroll-top"
+            class="scroll-top d-flex align-items-end justify-content-end text-white"
+            ><i class="bi bi-arrow-up-short"></i
+          ></a>
+          <hr class="text-white" />
+          <p class="text-center mt-4 text-white">
+            <!-- &copy; {{ currentYear }} Rudram Phronesis. All rights reserved. -->
+            &copy; Rudram Phronesis. All rights reserved.
+          </p>
+        </footer>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!--whatsapp component -->
+<app-whatsapp></app-whatsapp>
+
+<!-- nzTitle="Not Available" -->
+<nz-modal
+  [(nzVisible)]="ischeck"
+  (nzOnCancel)="checkCancel()"
+  [nzCancelText]="'No'"
+  [nzClosable]="false"
+  [nzFooter]="null"
+  class="custom-modal"
+>
+  <ng-container *nzModalContent>
+    <h6 style="text-align: center">
+      Slots are not available for selected days, please select any other days.
+    </h6>
+    <div class="d-flex justify-content-center">
+      <button class="btn btn-light" (click)="checkCancel()">OK</button>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<nz-modal
+  [(nzVisible)]="iscontact"
+  (nzOnCancel)="contactCancel()"
+  [nzCancelText]="'No'"
+  [nzClosable]="false"
+  [nzFooter]="null"
+  class="custom-modal"
+>
+  <ng-container *nzModalContent>
+    <h6 style="text-align: center">
+      Thank you for your request, Our Team will contact you shortly.
+    </h6>
+    <p style="text-align: center">
+      We appreciate your interest and will get back to you as soon as possible.
+    </p>
+    <div class="d-flex justify-content-center">
+      <button class="btn btn-light" (click)="contactCancel()">OK</button>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<nz-modal
+  [(nzVisible)]="istermsConditions"
+  (nzOnCancel)="termsCancel()"
+  [nzCancelText]="'No'"
+  [nzMaskClosable]="false"
+  [nzClosable]="true"
+  [nzFooter]="null"
+  [nzWrapClassName]="'white-modal'"
+>
+  <ng-container *nzModalContent>
+    <h4 class="mb-3" style="font-size: 16px">Terms and Conditions</h4>
+    <div
+      class="modal-body text-start"
+      style="max-height: 70vh; overflow-y: auto"
+    >
+      <ol class="ps-3">
+        <li>
+          <strong>Introduction</strong><br />
+          These Terms and Conditions govern the booking of
+          <em>[Amphitheater Name]</em> venue through <em>[Website Name]</em>. By
+          submitting a booking request or using the venue, you agree to these
+          Terms.
+        </li>
+        <li>
+          <strong>Booking and Payment</strong>
+          <ul>
+            <li>
+              A booking is confirmed upon receipt of a signed agreement and
+              payment of the required deposit or full venue rental fee.
+            </li>
+            <li>
+              Payment methods and terms will be specified in the agreement.
+            </li>
+            <li>
+              Payment is due within <em>[timeframe]</em> days of booking
+              confirmation.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Venue Use</strong>
+          <ul>
+            <li>The venue is to be used for the specified event and dates.</li>
+            <li>
+              You are responsible for ensuring the event complies with all
+              applicable laws and regulations.
+            </li>
+            <li>The venue's noise policy and curfew must be adhered to.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Cancellation and Refund</strong>
+          <ul>
+            <li>
+              Cancellations are subject to the terms outlined in the agreement.
+            </li>
+            <li>Refunds will be made according to the cancellation policy.</li>
+            <li>Cancellation fees may apply.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Event Execution</strong>
+          <ul>
+            <li>
+              You are responsible for all aspects of the event, including setup,
+              execution, and cleanup.
+            </li>
+            <li>You must comply with venue rules and regulations.</li>
+            <li>
+              You must ensure the event does not pose a risk to attendees or the
+              venue.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Liability and Insurance</strong>
+          <ul>
+            <li>You are liable for any damage or loss to the venue.</li>
+            <li>You must have adequate insurance coverage for the event.</li>
+            <li>
+              The venue is not liable for any damages or losses arising from the
+              event.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Security and Safety</strong>
+          <ul>
+            <li>
+              You must provide adequate security and safety measures for the
+              event.
+            </li>
+            <li>
+              The venue reserves the right to request additional security
+              measures.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Technical and Logistical Requirements</strong>
+          <ul>
+            <li>
+              You must comply with the venue's technical and logistical
+              requirements.
+            </li>
+            <li>
+              Any additional technical or logistical needs must be discussed and
+              agreed upon with the venue.
+            </li>
+          </ul>
+        </li>
+        <li>
+          <strong>Parking and Loading</strong>
+          <ul>
+            <li>Parking and loading arrangements must be made in advance.</li>
+            <li>Designated parking and loading areas must be used.</li>
+          </ul>
+        </li>
+        <li style="margin-left: 5px">
+          <strong>Catering and Vendors</strong>
+          <ul>
+            <li>You must use approved catering and vendors.</li>
+            <li>
+              Any external catering or vendors must meet venue requirements.
+            </li>
+          </ul>
+        </li>
+        <li style="margin-left: 5px">
+          <strong>Governing Law</strong><br />
+          These Terms will be governed by and construed in accordance with
+          <em>[Tamil Nadu/India]</em> laws.
+        </li>
+        <li style="margin-left: 5px">
+          <strong>Changes to Terms</strong><br />
+          The venue reserves the right to modify these Terms.
+        </li>
+        <li style="margin-left: 5px">
+          <strong>Contact Us</strong><br />
+          For questions or concerns, please contact us at
+          <em>[venue email or phone number]</em>.
+        </li>
+      </ol>
+      <!-- <div class="text-center mt-4">
+        <button class="btn btn-outline-primary px-4" (click)="termsCancel()">
+          Close
+        </button>
+      </div> -->
+    </div>
+  </ng-container>
+</nz-modal>
+
+<app-feedback
+  [isVisible]="isVisible"
+  (closeModal)="handleModalClose()"
+></app-feedback>

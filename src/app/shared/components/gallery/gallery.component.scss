@@ -1,0 +1,42 @@
+.bg-success-subtle {
+  background: linear-gradient(
+      0deg,
+      var(--color-grey-93, #dcfce7) 0%,
+      var(--color-grey-93, #dcfce7) 100%
+    ),
+    var(--color-white-solid, #fff);
+}
+.noData {
+  width: 100%;
+  height: 500px;
+  margin: 0 0 20px 0;
+
+  .noTableData {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.col-2,
+.col-md-2,
+.col-5,
+.col-md-5 {
+  margin-top: 5px !important;
+}
+
+
+::ng-deep .ant-modal-header {
+    padding: 10px;
+    color: rgba(0, 0, 0, .85);
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    border-radius: 2px 2px 0 0;
+}
+
+::ng-deep .ant-modal-body {
+    padding: 10px;
+    font-size: 14px;
+    line-height: 1.5715;
+    word-wrap: break-word;
+}

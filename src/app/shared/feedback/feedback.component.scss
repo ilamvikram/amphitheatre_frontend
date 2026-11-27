@@ -1,0 +1,105 @@
+::ng-deep .feedback-modal .ant-modal-content {
+  background-color: #ffffff !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+::ng-deep .feedback-modal .ant-modal-header {
+  background-color: #ffffff !important;
+  color: #ffffff !important;
+  border-bottom: none !important;
+}
+
+::ng-deep .feedback-modal .ant-modal-title {
+  background-color: #ffffff !important;
+  color: var(
+    --theatreverse-booking-lovable-app-burgundy,
+    var(--color-red-25, #800020)
+  ) !important;
+}
+
+::ng-deep .feedback-modal .ant-modal-body {
+  background-color: #ffffff !important;
+  padding: 12px !important;
+  margin-left: 20px !important;
+  margin-right: 20px !important;
+  max-height: 80vh !important;
+  //   display: flex;
+  //   justify-content: center;
+  //   align-items: center;
+}
+
+.feedback-container {
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  max-width: 700px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.date {
+  font-size: 12px;
+  color: gray;
+  margin-top: 8px;
+}
+
+.ng-invalid.ng-touched {
+  border-color: red;
+}
+
+::ng-deep .mb-3 span {
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.875em;
+  color: var(--bs-form-invalid-color);
+}
+
+.table_head {
+  color: rgba(0, 0, 0, 0.45);
+  font-weight: 500;
+  white-space: nowrap;
+  background-color: rgb(217, 217, 217);
+}
+
+.custom-ok {
+  border-radius: 6px;
+  border: 1px solid var(--theatreverse-booking-lovable-app-maroon, #800000);
+  background: var(
+    --theatreverse-booking-lovable-app-maroon,
+    linear-gradient(180deg, #800000 0%, #000 153.33%)
+  );
+  color: white;
+  transition: background 0.3s ease;
+}
+
+.custom-ok:hover {
+  background-color: rgba(180, 140, 60, 1);
+}
+
+.custom-cancel {
+  border-radius: 6px;
+  border: 1px solid var(--theatreverse-booking-lovable-app-maroon, #800000);
+  background: #fff;
+  color: #800000;
+}
+
+.custom-cancel:hover {
+  background-color: #e6e6e6;
+}
+
+::ng-deep .ant-modal-header {
+  padding: 10px !important;
+}
+
+::ng-deep .ant-rate-star-full .anticon {
+  color: #ffd700 !important; /* gold color */
+}
+::ng-deep .ant-rate-star-zero .anticon {
+  color: #d9d9d9 !important; /* grey color for empty stars */
+}

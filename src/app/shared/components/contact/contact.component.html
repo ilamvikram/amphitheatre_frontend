@@ -1,0 +1,344 @@
+<div class="container-m">
+  <div
+    style="
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: max-content;
+      padding: 20px;
+      gap: 10px;
+    "
+  >
+    <div style="display: flex; width: 100%; height: 60px">
+      <div style="display: flex; flex-direction: column; width: 100%">
+        <span
+          style="
+            font-size: 25px;
+            color: var(
+              --theatreverse-booking-lovable-app-burgundy,
+              var(--color-red-25, #800020)
+            );
+            font-weight: 500;
+          "
+          >Manage Contacts</span
+        >
+        <span style="font-size: 15px; color: rgb(129, 129, 129)"
+          >View and manage all Contacts</span
+        >
+      </div>
+    </div>
+    <div
+      style="
+        display: flex;
+        width: 100%;
+        height: 60px;
+        background-color: rgb(255, 255, 255);
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        padding: 10px;
+        border-radius: 10px;
+      "
+    >
+      <div
+        style="
+          width: 40%;
+          height: max-content;
+          background-color: #ffffff;
+          border-radius: 8px;
+        "
+      >
+        <nz-mention
+          nzPlacement="top"
+          style="
+            background: linear-gradient(
+                0deg,
+                var(--color-grey-93, #dcfce7) 0%,
+                var(--color-grey-93, #dcfce7) 100%
+              ),
+              var(--color-white-solid, #fff);
+            border-radius: 8px;
+          "
+        >
+          <textarea
+            rows="1"
+            nzMentionTrigger
+            nz-input
+            (input)="onSearch($event)"
+            placeholder="Search by name, email, or ID..."
+            style="
+              background: linear-gradient(
+                  0deg,
+                  var(--color-grey-93, #dcfce7) 0%,
+                  var(--color-grey-93, #dcfce7) 100%
+                ),
+                var(--color-white-solid, #fff);
+            "
+          ></textarea>
+        </nz-mention>
+      </div>
+      <div
+        style="width: 60%; display: flex; justify-content: flex-end; gap: 20px"
+      >
+        <button
+          nz-button
+          nz-dropdown
+          [nzDropdownMenu]="columnMenu"
+          style="
+            width: 20%;
+            border-radius: 10px;
+            background: linear-gradient(
+                0deg,
+                var(--color-grey-93, #dcfce7) 0%,
+                var(--color-grey-93, #dcfce7) 100%
+              ),
+              var(--color-white-solid, #fff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+          "
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="16"
+            width="16"
+            fill="black"
+            viewBox="0 0 16 16"
+          >
+            <path d="M6 10.5v-1h4v1Zm-3-3v-1h10v1Zm3-3v-1h4v1Z" />
+          </svg>
+
+          Filter Status
+
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            height="16"
+            width="16"
+            fill="black"
+            viewBox="0 0 16 16"
+          >
+            <path d="M8 11L3 6h10Z" />
+          </svg>
+        </button>
+
+        <nz-dropdown-menu #columnMenu="nzDropdownMenu">
+          <ul nz-menu>
+            <li nz-menu-item *ngFor="let col of columns">
+              <label style="display: flex; align-items: center; gap: 6px">
+                <input
+                  type="checkbox"
+                  [checked]="col.visible"
+                  (change)="toggleColumn(col.key)"
+                />
+                {{ col.name }}
+              </label>
+            </li>
+          </ul>
+        </nz-dropdown-menu>
+
+        <button
+          *ngIf="contacts.length > 0"
+          nz-button
+          style="
+            width: 20%;
+            border-radius: 10px;
+            background: linear-gradient(
+                0deg,
+                var(--color-grey-93, #dcfce7) 0%,
+                var(--color-grey-93, #dcfce7) 100%
+              ),
+              var(--color-white-solid, #fff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 12px;
+          "
+        >
+          <div
+            style="
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              gap: 6px;
+            "
+            (click)="exportToExcel()"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="16"
+              width="16"
+              fill="black"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M8 11.293l4.646-4.647-.708-.707L9 9.586V1H7v8.586L4.061 5.939l-.708.707L8 11.293zM4 13v1h8v-1H4z"
+              />
+            </svg>
+            <span style="color: #000"> Download Excel</span>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div
+      style="
+        display: flex;
+        width: 100%;
+        height: 520px;
+        background-color: rgb(255, 255, 255);
+        flex-direction: column;
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+      "
+    >
+      <div class="table-header">
+        <span class="title">All Contacts</span>
+      </div>
+      <div
+        style="
+          display: flex;
+          width: 100%;
+          height: 460px;
+          background-color: rgb(255, 255, 255);
+        "
+      >
+        <div style="width: 100%">
+          <nz-table
+            *ngIf="contacts.length > 0"
+            #virtualTable
+            [nzBordered]="true"
+            [nzVirtualItemSize]="54"
+            [nzData]="contacts"
+            [nzVirtualForTrackBy]="trackByIndex"
+            [nzFrontPagination]="false"
+            [nzShowPagination]="originalContacts.length > pageSize"
+            [nzPageSize]="pageSize"
+            [nzTotal]="totalContacts"
+            (nzPageIndexChange)="onPageIndexChange($event)"
+            [nzScroll]="{ y: '48vh', x: '110vw' }"
+          >
+            <thead>
+              <tr cdkDropList (cdkDropListDropped)="drop($event)">
+                <ng-container *ngFor="let col of columns">
+                  <th
+                    *ngIf="col.visible"
+                    [nzLeft]="col.key === 'id' || col.key === 'name'"
+                    [nzRight]="col.key === 'action'"
+                    class="narr"
+                    cdkDrag
+                  >
+                    {{ col.name }}
+                  </th></ng-container
+                >
+              </tr>
+            </thead>
+            <tbody>
+              <ng-template nz-virtual-scroll let-contact let-i="index">
+                <tr>
+                  <ng-container *ngFor="let col of columns">
+                    <td
+                      *ngIf="col.visible"
+                      [nzLeft]="col.key === 'id' || col.key === 'name'"
+                      [nzRight]="col.key === 'action'"
+                      [ngClass]="{ 'email-cell': col.key === 'email' }"
+                    >
+                      <ng-container [ngSwitch]="col.key">
+                        <ng-container *ngSwitchCase="'-'">{{
+                          i + 1
+                        }}</ng-container>
+                        <ng-container *ngSwitchCase="'name'">{{
+                          contact.name || "-"
+                        }}</ng-container>
+                        <ng-container *ngSwitchCase="'mobile'"
+                          >{{ contact.country_code }}
+                          {{ contact.mobile }}</ng-container
+                        >
+                        <ng-container *ngSwitchCase="'email'">{{
+                          contact.email || "-"
+                        }}</ng-container>
+                        <ng-container *ngSwitchCase="'start_date'">{{
+                          contact.start_date || "-"
+                        }}</ng-container>
+                        <ng-container *ngSwitchCase="'end_date'">{{
+                          contact.end_date || "-"
+                        }}</ng-container>
+                        <ng-container *ngSwitchCase="'event_type'">{{
+                          contact.event_type || "-"
+                        }}</ng-container>
+                        <ng-container *ngSwitchCase="'participants'">{{
+                          contact.participants || "-"
+                        }}</ng-container>
+                        <ng-container *ngSwitchCase="'slot'">
+                          {{ getSlotLabel(contact.slot) || "-" }}
+                        </ng-container>
+                        <ng-container *ngSwitchCase="'action'">
+                          <div
+                            style="
+                              width: 100%;
+                              display: flex;
+                              justify-content: center;
+                              align-items: center;
+                            "
+                          >
+                            <button
+                              nz-button
+                              nzType="primary"
+                              style="
+                                display: flex;
+                                flex-direction: row;
+                                justify-content: center;
+                                align-items: center;
+                                gap: 3px;
+                                background: var(
+                                  --theatreverse-booking-lovable-app-maroon,
+                                  linear-gradient(
+                                    180deg,
+                                    #800000 0%,
+                                    #000 153.33%
+                                  )
+                                );
+                                border-radius: 10px;
+                                width: 80%;
+                                border: white 1px solid;
+                              "
+                              (click)="openBookingForm(contact)"
+                            >
+                              <!-- *ngIf="contact['status'] == 0" -->
+
+                              <div style="display: flex"></div>
+                              <div style="display: flex">
+                                <span style="color: rgba(203, 161, 81, 1)"
+                                  >Book Now</span
+                                >
+                              </div>
+                            </button>
+                          </div>
+                        </ng-container>
+                      </ng-container>
+                    </td>
+                  </ng-container>
+                </tr>
+              </ng-template>
+            </tbody>
+          </nz-table>
+
+          <div class="noData" *ngIf="contacts.length == 0" style="width: 100%">
+            <img
+              class="noTableData"
+              src="./../../../../assets/noTableData.svg"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-booking-form
+    [isVisible]="isVisible"
+    (closeModal)="handleModalClose()"
+    [contact]="selectedContact"
+  >
+  </app-booking-form>
+</div>

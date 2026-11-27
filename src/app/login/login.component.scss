@@ -1,0 +1,56 @@
+@media (min-width: 1024px) {
+  .custom-lg-padding {
+    padding: 180px !important;
+  }
+}
+
+.opening-wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 110vh;
+  z-index: 1000;
+  pointer-events: none;
+  overflow: hidden;
+    object-fit: cover;
+}
+
+.slide-up-animation {
+  width: 100%;
+  height: 90%;
+
+  // display: block;
+  animation: slideUpToTop 6s ease-out forwards;
+}
+
+
+
+@keyframes slideUpToTop {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-68vh);
+  }
+}
+
+.nz-message {
+  z-index: 11000 !important;
+}
+
+form input::placeholder {
+  font-size: 16px;
+  font-weight: 600;
+  color: rgb(160, 160, 160);
+}
+
+::ng-deep .ant-picker,
+::ng-deep .ant-select-selector,
+::ng-deep .ant-input {
+  border-color: #cba151 !important;
+}
+
+input[type="checkbox"] {
+  border: 1px solid #444343;
+}

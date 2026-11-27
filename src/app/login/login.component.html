@@ -1,0 +1,104 @@
+<div
+  class="d-flex justify-content-between align-items-center"
+  style="height: 100vh; width: 100vw !important"
+>
+  <div style="width: 14vw; max-height: 100%;">
+    <img
+      src="../../assets/blog/Framea.png"
+      alt="Left"
+      style="width: 100%;object-fit: cover;height: 100vh;"
+    />
+  </div>
+
+  <div class="row justify-content-center" style="width: 72vw; margin-top: 10px">
+    <div class="col-12 col-md-10 col-lg-8 mx-auto">
+      <form
+        [formGroup]="loginForm"
+        (ngSubmit)="onLogin()"
+        autocomplete="off"
+        class="bg-white p-4 p-md-5 rounded custom-lg-padding"
+      >
+        <div class="mb-3" style="display: flex; justify-content: center">
+          <img src="../../assets/blog/Logoo.svg" class="text-center" />
+        </div>
+
+        <div class="mb-3">
+          <label
+            for="phone_number"
+            style="color: maroon !important; font-weight: 500; font-size: 16px"
+            class="form-label text-secondary"
+            >Username:</label
+          >
+          <input
+            nz-input
+            id="phone_number"
+            maxlength="10"
+            class="form-control"
+            formControlName="phone_number"
+            (input)="onMobilenumberInput($event)"
+            placeholder="Enter username"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label
+            for="password"
+            style="color: maroon !important; font-weight: 500; font-size: 16px"
+            class="form-label text-secondary"
+            >Password:</label
+          >
+          <input
+            nz-input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            class="form-control"
+            formControlName="password"
+            placeholder="Enter your password"
+          />
+        </div>
+
+        <div class="form-check mb-3"> 
+          <input
+            type="checkbox" 
+            id="showPassword"
+            class="form-check-input" 
+            (change)="togglePasswordVisibility()"
+            style="cursor: pointer"
+          />
+          <label for="showPassword" class="form-check-label text-secondary">
+            Show Password
+          </label>
+        </div>
+
+        <button
+          type="submit"
+          style="
+            background: var(
+              --theatreverse-booking-lovable-app-maroon,
+              linear-gradient(180deg, #800000 0%, #000 153.33%)
+            );
+          "
+          class="btn btn-danger w-20"
+        >
+          Log in
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div style="width: 14vw; max-height: 100vh">
+    <img
+      src="../../assets/blog/Framea.png"
+      alt="Right"
+      style="width: 100%;object-fit: fill;height: 100vh;"
+    />
+  </div>
+
+  <div class="opening-wrapper">
+    <img
+      src="../../assets/blog/Group.svg"
+      alt="Opening Animation"
+      class="slide-up-animation"
+    />
+  </div>
+</div>

@@ -1,0 +1,236 @@
+<nz-modal
+  [(nzVisible)]="isVisible"
+  [nzTitle]="'Edit Booking'"
+  [nzWidth]="500"
+  [nzOkLoading]="isSaving"
+  [nzFooter]="modalFooter"
+  [nzMaskClosable]="false"
+    [nzClosable]="false"
+>
+  <ng-template #modalFooter>
+    <button
+      nz-button
+      class="custom-cancel"
+      (click)="handleCancel()"
+    >
+      Cancel
+    </button>
+    <button
+      nz-button
+      [nzType]="'primary'"
+      [nzLoading]="isSaving"
+      class="custom-ok"
+      (click)="submitEditForm()"
+    >
+      Save
+    </button>
+  </ng-template>
+  <ng-container *nzModalContent>
+    <form [formGroup]="editForm" class="p-2">
+      <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input
+          nz-input
+          type="text"
+          class="form-control"
+          maxlength="30"
+          placeholder="Name"
+          (keypress)="onTextInput($event)"
+          formControlName="name"
+          [ngClass]="{ 'is-invalid': isInvalid('name') }"
+        />
+        <div class="invalid-feedback" *ngIf="isInvalid('name')">
+          Enter the vaild Name.
+        </div>
+      </div>
+      <div class="row mb-3 align-items-end">
+        <div class="col-6 col-md-4 col-lg-3">
+          <label for="country_code" class="form-label">Country Code</label>
+          <nz-select
+            nzPlaceHolder="Code"
+            formControlName="country_code"
+            (ngModelChange)="onCountryChange($event)"
+            class="w-100"
+            id="country_code"
+          >
+            <nz-option
+              *ngFor="let country of countrycd"
+              [nzValue]="country.dial_code"
+              [nzLabel]="country.code + ' (' + country.dial_code + ')'"
+            >
+            </nz-option>
+          </nz-select>
+        </div>
+
+        <div class="col-6 col-md-8 col-lg-9">
+          <label for="mobile" class="form-label">Mobile No</label>
+          <input
+            nz-input
+            id="mobile"
+            maxlength="15"
+            minlength="7"
+            class="form-control"
+            (keypress)="numberOnly($event)"
+            placeholder="Mobile No."
+            formControlName="mobile"
+            (input)="
+              onPhoneNumberInput(
+                $event,
+                editForm.get('country_code')?.value ?? ''
+              )
+            "
+            [ngClass]="{ 'is-invalid': isInvalid('mobile') }"
+          />
+        </div>
+        <span id="span" *ngIf="isInvalid('mobile')">
+          Enter the vaild Mobile.
+        </span>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email ID</label>
+        <input
+          nz-input
+          type="email"
+          class="form-control"
+          placeholder="Email ID"
+          formControlName="email"
+          [ngClass]="{ 'is-invalid': isInvalid('email') }"
+        />
+        <div class="invalid-feedback" *ngIf="isInvalid('email')">
+          Email is required.
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col">
+          <label class="form-label">Start Date*</label>
+          <nz-date-picker
+            class="form-control"
+            formControlName="start_date"
+            nzFormat="yyyy-MM-dd"
+            [nzDisabledDate]="disabledStartDate"
+            nzPlaceHolder="Select Date"
+            [nzInputReadOnly]="true"
+            [ngClass]="{ 'is-invalid': isInvalid('start_date') }"
+          ></nz-date-picker>
+          <div class="invalid-feedback" *ngIf="isInvalid('start_date')">
+            Enter the vaild Start date.
+          </div>
+        </div>
+
+        <div class="col">
+          <label class="form-label">End Date</label>
+          <nz-date-picker
+            class="form-control"
+            formControlName="end_date"
+            nzFormat="yyyy-MM-dd"
+            [nzDisabledDate]="disabledEndDate"
+            nzPlaceHolder="Select Date"
+            [nzInputReadOnly]="true"
+          ></nz-date-picker>
+        </div>
+      </div>
+
+
+      <div class="row mb-3">
+        <div class="col">
+          <label for="eventType" class="form-label">Event Type</label>
+          <nz-select
+            class="form-select"
+            formControlName="event_type"
+            nzPlaceHolder="Select type"
+          >
+            <nz-option
+              *ngFor="let type of eventTypes"
+              [nzValue]="type"
+              [nzLabel]="type"
+            >
+            </nz-option>
+          </nz-select>
+        </div>
+          
+        <div class="col">
+          <label for="participants" class="form-label">Expected Guests</label>
+          <nz-select
+            class="form-select"
+            formControlName="participants"
+            nzPlaceHolder="counts"
+          >
+            <nz-option
+              *ngFor="let count of participantOptions"
+              [nzValue]="count.value"
+              [nzLabel]="count.label"
+            ></nz-option>
+          </nz-select>
+        </div>
+
+         <div class="col">
+              <label for="slot" class="form-label">Slot</label>
+              <nz-select
+                class="form-select"
+                formControlName="slot"
+                nzPlaceHolder="Select Slot"    
+              >
+                <nz-option
+                  *ngFor="let slot of slotOptions"
+                  [nzValue]="slot.label"
+                  [nzLabel]="slot.label"   
+                >
+                </nz-option>
+              </nz-select>
+            </div> 
+      </div>
+
+
+      <div class="row mb-3">
+        <div class="col">
+          <label for="total_amount" class="form-label">Total amount</label>
+          <input
+            nz-input
+            type="number"
+            class="form-control"
+            placeholder=""
+            formControlName="total_amount"
+          />
+        </div>
+        <div class="col">
+          <label for="paid_amount" class="form-label">Paid amount</label>
+          <input
+            nz-input
+            type="number"
+            class="form-control"
+            placeholder=""
+            formControlName="paid_amount"
+          />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="status" class="form-label">Paid Status</label>
+        <nz-select
+          class="form-select"
+          formControlName="status"
+          nzPlaceHolder="Select status"
+        >
+          <nz-option
+            *ngFor="let status of statusOptions"
+            [nzValue]="status.label"
+            [nzLabel]="status.label"
+          >
+          </nz-option>
+        </nz-select>
+      </div>
+
+      <div class="mb-3">
+        <label for="notes" class="form-label">Notes</label>
+        <textarea
+          nz-input
+          placeholder="Notes (optional)"
+          formControlName="notes"
+          [nzAutosize]="{ minRows: 2, maxRows: 6 }"
+        ></textarea>
+      </div>
+    </form>
+  </ng-container>
+</nz-modal>

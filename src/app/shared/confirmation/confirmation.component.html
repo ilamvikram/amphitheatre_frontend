@@ -1,0 +1,136 @@
+<div
+  style="
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 60px;
+  "
+  *ngIf="!finalConfirm"
+>
+  <div style="display: flex; flex-direction: row">
+    <div>
+      <div
+        style="
+          display: flex;
+          margin-right: 2%;
+          height: 22px;
+          width: 22px;
+          margin-top: 4px;
+        "
+      >
+        <img
+          [src]="confirm.status"
+          alt="Notification Icon"
+          width="22"
+          height="22"
+        />
+      </div>
+    </div>
+
+    <div
+      style="
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        padding-left: 16px;
+      "
+    >
+      <div
+        style="
+          min-height: 32px;
+          font-size: 18px;
+          font-weight: 500;
+          line-height: 32px;
+          margin-bottom: 20px;
+        "
+      >
+        {{ confirm.info }}
+      </div>
+      <div
+        style="
+          min-height: 32px;
+          font-size: 20px;
+          font-weight: 400;
+          line-height: 22px;
+        "
+      >
+        {{ confirm.hint }}
+      </div>
+    </div>
+  </div>
+  <div style="display: flex; justify-content: flex-end">
+    <customButton 
+      [label]="'No'"
+      [customStyle]="buttonOutline"
+      (onClick)="close()"
+    ></customButton>
+    <customButton
+      [label]="'Yes'"
+      (onClick)="finalConfirm = !finalConfirm"
+    ></customButton>
+  </div>
+</div>
+
+<div
+  style="
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 60px;
+  "
+  *ngIf="finalConfirm"
+>
+  <div style="display: flex; flex-direction: row">
+    <div>
+      <div
+        style="
+          display: flex;
+          margin-right: 2%;
+          height: 22px;
+          width: 22px;
+          margin-top: 4px;
+        "
+      >
+        <img
+          [src]="confirm.status"
+          alt="Notification Icon"
+          width="22"
+          height="22"
+        />
+      </div>
+    </div>
+
+    <div
+      style="
+        display: flex;
+        width: 100%;
+        flex-direction: column;
+        padding-left: 16px;
+      "
+    >
+      <div
+        style="
+          min-height: 32px;
+          font-size: 18px;
+          font-weight: 500;
+          line-height: 32px;
+          margin-bottom: 20px;
+        "
+      >
+        {{ inputData["finalConfirm"] }}
+      </div>
+    </div>
+  </div>
+  <div style="display: flex; justify-content: flex-end" class="mt-2 py-2">
+    <customButton
+      [label]="'No'"
+      [customStyle]="buttonOutline"
+      (onClick)="close()"
+    ></customButton>
+    <customButton [label]="'Yes'" (onClick)="onConfirm()"></customButton>
+  </div>
+</div>

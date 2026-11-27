@@ -1,0 +1,721 @@
+  // General Card Styles
+$highlight-bg: rgba(255, 255, 255, 0.85);
+$card-bg: #f9f1e1;
+$card-radius: 0.75rem;
+
+.cards {
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  border: 3px solid transparent;
+  background-image: linear-gradient(white, white),
+    linear-gradient(180deg, #d4ca74 0%, #cba151 50%, #e8de88 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius: 8px;
+  color: #000;
+  transition: all 0.3s ease;  
+}
+
+.cards_about,
+.cards_abouts {
+  border-radius: 10px;
+  padding: 0px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  border: 3px solid transparent;
+  align-content: center;
+  background-image: linear-gradient(white, white),
+    linear-gradient(180deg, #d4ca74 0%, #cba151 50%, #e8de88 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius: 8px;
+  color: #000;
+  transition: all 0.3s ease;
+  width: 70%;
+  height: 60vh;
+  margin: auto;
+  .carousel-item {
+    // margin-top: 10px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .cards_about {
+    max-height: 80vh !important;
+    overflow-y: scroll;
+  }
+
+  .cards_abouts {
+    height: 30vh !important;
+    max-height: auto !important;
+    overflow-y: scroll;
+  }
+}
+
+.card {
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+// Search Section Styles
+.input-group {
+  .input-group-text {
+    background: #fff;
+    border-right: 0;
+  }
+}
+
+::ng-deep .input-group .ant-select-selector {
+  border: 0px !important;
+}
+
+.slide-in-right {
+  position: relative;
+  animation: slideInFromRight 2s ease-out forwards;
+  opacity: 0;
+  color: #fff !important;
+}
+
+.slide-in-right-btn {
+  position: relative;
+  animation: slideInFromRight 2s ease-out forwards;
+  opacity: 0;
+  padding: 10px 20px;
+}
+
+.slide-in-right-btn:hover {
+  background-image: linear-gradient(darkred, darkred),
+    linear-gradient(180deg, #d4ca74 0%, #cba151 50%, #e8de88 100%);
+  color: #fff !important;
+  border: 0px solid transparent;
+}
+
+.slide-in-left {
+  position: relative;
+  animation: slideInFromLeft 2s ease-out forwards;
+  opacity: 0;
+  background: linear-gradient(180deg, #d4ca74 0%, #cba151 50%, #e8de88 100%);
+  border: 0px solid transparent;
+}
+
+.btn-dange:hover {
+  background: darkred !important;
+  background-image: linear-gradient(
+    180deg,
+    #d4ca74 0%,
+    #cba151 50%,
+    #e8de88 100%
+  );
+  color: white;
+}
+
+.btn-dange {
+  // opacity: 0;
+  background: linear-gradient(180deg, #d4ca74 0%, #cba151 50%, #e8de88 100%);
+  border: 0px solid transparent;
+}
+
+.btn-dang {
+  background-color: #fff;
+  border: 1px solid black;
+}
+.btn-dang:hover {
+  background: darkred !important;
+  background-image: linear-gradient(
+    180deg,
+    #d4ca74 0%,
+    #cba151 50%,
+    #e8de88 100%
+  );
+  color: white;
+  border: 1px solid transparent;
+}
+
+.slide-in-left:hover {
+  background: darkred !important;
+  background-image: linear-gradient(
+    180deg,
+    #d4ca74 0%,
+    #cba151 50%,
+    #e8de88 100%
+  );
+  color: white;
+}
+
+@keyframes slideInFromRight {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromLeft {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+// Button Styles
+.btn-danger {
+  font-size: 1rem;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 5px;
+  transition: all 0.3s ease-in-out;
+
+  &:hover {
+    background-color: darkred;
+  }
+}
+
+.col-md-3 {
+  text-align: start;
+  line-height: 2;
+  label {
+    font-weight: 400;
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .hero-section {
+    height: 50vh;
+    padding: 10px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+
+  .row {
+    // flex-direction: column;
+  }
+
+  .col-md-3 {
+    width: 100%;
+  }
+
+  .btn-danger {
+    width: 100%;
+  }
+}
+
+// Custom Card Styles
+.cardss {
+  width: 100%;
+  background-color: transparent !important;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  // padding: 3rem 0 !important;
+}
+
+// List Group Styling
+.list-group-item {
+  border: none !important;
+}
+
+// Footer Styling
+.footer {
+  .py-5 {
+    padding-bottom: 0px !important;
+  }
+  .mt-5 {
+    margin-top: 1rem !important;
+  }
+  .mt-4 {
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+  }
+
+  .py-4 {
+    padding-bottom: 10px !important;
+  }
+  hr {
+    margin: 10px !important;
+  }
+  li {
+    a {
+      color: white !important;
+    }
+    p {
+      color: white !important;
+    }
+  }
+
+  .texty {
+    background: linear-gradient(180deg, #d4ca74 0%, #cba151 50%, #e8de88 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.navbar {
+  .test {
+    margin-left: 7%;
+    margin-right: 7%;
+  }
+
+  // @media (min-width: 1081px) and (max-width: 1200px){
+  //   .test {
+  //     margin-left: 10% !important;
+  //     margin-right: 10% !important;
+  //   }
+  // }
+
+  // @media (max-width: 1921px) {
+  //   .test {
+  //     margin-left: 15% !important;
+  //     margin-right: 15% !important;
+  //   }
+  // }
+  .active {
+    background: linear-gradient(180deg, #d4ca74 0%, #cba151 50%, #e8de88 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bolder;
+  }
+}
+
+.book {
+  h1 {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-weight: bold;
+    font-size: 3rem; /* adjust as needed */
+    width: 70%;
+    display: flex;
+    align-self: center;
+  }
+  h4,
+  h2,
+  h5,
+  h6 {
+    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  }
+}
+
+.testimonial {
+  width: 100%;
+  background-color: transparent !important;
+  padding-bottom: 20px;
+  padding-top: 10px;
+  // .my-5{
+  //   margin: 0px;
+  // }
+
+  .row > * {
+    padding: calc(var(--bs-gutter-x) * 0.5) !important;
+  }
+
+  .card {
+    padding: 10px;
+    border-radius: $card-radius;
+    // text-align: center;
+    border: 5px solid transparent;
+    background-image: linear-gradient(white, white),
+      linear-gradient(180deg, #d4ca74 0%, #cba151 50%, #e8de88 100%);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    border-radius: 6px;
+  }
+}
+
+.events {
+  width: 100%;
+  background-color: transparent !important;
+  padding-top: 20px;
+  .mt-4 {
+    margin-top: 0px !important;
+  }
+}
+
+.discover {
+  width: 100%;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  background-color: transparent !important;
+  .mt-5 {
+    margin-top: 0px !important;
+    // padding-top: 20px
+  }
+}
+
+.pricing {
+  width: 100%;
+  background-color: transparent !important;
+  li {
+    background-color: #f9f1e1 !important;
+  }
+  .py-5 {
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+  }
+}
+
+.contact {
+  width: 100%;
+  background-color: transparent !important;
+  li {
+    background-color: #f9f1e1 !important;
+  }
+  .py-5 {
+    padding-top: 0px !important;
+    padding-bottom: 0px !important;
+  }
+  .con {
+    height: 100vh;
+  }
+}
+
+.recom {
+  width: 100%;
+  background-color: transparent !important;
+  .row {
+    justify-content: center !important;
+
+    .card {
+      padding: 10px;
+      border-radius: $card-radius;
+      border: 3px solid transparent;
+      background-image: linear-gradient(white, white),
+        linear-gradient(180deg, #d4ca74 0%, #cba151 50%, #e8de88 100%);
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      border-radius: 6px;
+    }
+  }
+}
+
+button.btn:disabled {
+  cursor: not-allowed !important;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.nav-link {
+  // color: #fff;
+  display: flex;
+}
+
+.nav-link.active {
+  color: hwb(238 3% 2%) !important;
+  font-weight: bolder !important;
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+
+.video {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+  box-sizing: border-box;
+
+  .bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    z-index: -1;
+  }
+
+  .KeyHighlights {
+    position: relative;
+    z-index: 1;
+    background-color: $highlight-bg;
+    // padding: 2rem 1rem;
+    width: 100%;
+    // max-width: 1200px;
+    border-radius: 1rem;
+    text-align: center;
+
+    .feature-carousel {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+
+      .feature-card {
+        background-color: $card-bg;
+        flex: 1 1 calc(50% - 1rem);
+        // max-width: 200px;
+        // min-width: 120px;
+        padding: 10px;
+        border-radius: $card-radius;
+        text-align: center;
+
+        border: 3px solid transparent;
+        background-image: linear-gradient(white, white),
+          linear-gradient(180deg, #d4ca74 0%, #cba151 50%, #e8de88 100%);
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        border-radius: 6px;
+
+        @media (min-width: 768px) {
+          flex: 1 1 calc(20% - 1rem);
+        }
+      }
+    }
+  }
+}
+
+::ng-deep .custom-modal .ant-modal {
+  max-width: 500px;
+  width: 90%;
+}
+
+::ng-deep .ant-picker-header-super-prev-btn,
+::ng-deep .ant-picker-header-super-next-btn {
+  display: none !important;
+}
+
+/* General Scroll Container Styles */
+.scroll-container {
+  // position: relative;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  min-height: 100vh;
+  scroll-behavior: smooth;
+  /* Hide scrollbar */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+  pointer-events: auto;
+}
+
+.scroll-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.scroll-container > section {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal; /* Prevent the snap from jumping */
+  width: 100%; /* Full width */
+  height: 100vh; /* Full height for each section */
+}
+
+// .ant-select-dropdown {
+//   position: fixed !important;
+//   z-index: 2000 !important;
+// }
+
+.wrapper {
+  max-width: 100%;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.section-content {
+  padding: 20px;
+  /* Content styling for different screen sizes */
+}
+
+@media (max-width: 767px) {
+  .section-content {
+    padding: 15px; /* Adjust padding for mobile */
+  }
+}
+
+// .navbar-nav .nav-item .nav-link.active {
+//   font-weight: bold;
+//   color: #007bff; /* Change active link color */
+// }
+
+nav a.active {
+  color: #ff5733;
+  font-weight: bold;
+  // border-bottom: 2px solid #ff5733;
+}
+
+::ng-deep .ant-modal-header {
+  background-color: darkred !important;
+  color: white !important;
+  border-bottom: none !important;
+}
+
+::ng-deep .ant-modal-body {
+  background-color: darkred !important;
+  h6,
+  p {
+    color: white !important;
+  }
+}
+
+::ng-deep .ant-modal-title {
+  background-color: darkred;
+  color: white;
+}
+
+section {
+  height: auto !important;
+}
+
+/* For desktop and laptop views */
+@media (min-width: 1025px) {
+  section {
+    height: 100vh !important;
+  }
+}
+
+@media (min-width: 268px) and (max-width: 900px) {
+  .book {
+    h1 {
+      width: 100% !important;
+      margin-top: 3rem;
+    }
+  }
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+nz-select {
+  position: relative;
+}
+
+nz-select .ant-select-dropdown {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+}
+
+::ng-deep .ant-picker,
+::ng-deep .ant-select-selector,
+::ng-deep .ant-input {
+  border-color: #cba151 !important;
+}
+
+::ng-deep .p-2 {
+  span {
+    width: 100%;
+    margin-top: 0.25rem;
+    font-size: 0.875em;
+    color: var(--bs-form-invalid-color);
+  }
+}
+
+:host ::ng-deep app-whatsapp {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 9999;
+}
+
+// ::ng-deep .white-modal .ant-modal-content {
+//   background-color: #ffffff !important;
+//   width: 400px !important;
+//   margin-left: 60px !important;
+// }
+
+// ::ng-deep .white-modal .ant-modal-header,
+// ::ng-deep .white-modal .ant-modal-body {
+//   background-color: #ffffff !important;
+//   color: #000 !important;
+//   padding: 15px !important;
+// }
+
+// ::ng-deep .white-modal .ant-modal-title,
+// ::ng-deep .white-modal .ant-modal-close {
+//   color: #000 !important;
+// }
+
+// ::ng-deep .white-modal li {
+//   font-size: 10px;
+//   strong {
+//     font-size: 12px;
+//     font-weight: 600;
+//   }
+// }
+
+::ng-deep .white-modal .ant-modal-content {
+  background-color: #ffffff !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  width: 400px !important;
+  margin-left: 60px !important;
+  border-radius: 8px;
+}
+
+::ng-deep .white-modal .ant-modal-header,
+::ng-deep .white-modal .ant-modal-body {
+  background-color: #ffffff !important;
+  color: #000 !important;
+  padding: 20px !important;
+}
+
+::ng-deep .white-modal .ant-modal-title,
+::ng-deep .white-modal .ant-modal-close {
+  color: #000 !important;
+}
+
+::ng-deep .white-modal li {
+  font-size: 12px;
+  strong {
+    opacity: 0.7;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+/* Responsive Tweaks */
+@media (max-width: 576px) {
+  ::ng-deep .white-modal .ant-modal-content {
+    width: 95% !important;
+    margin: 10px auto !important;
+  }
+
+  ::ng-deep .white-modal .ant-modal-header,
+  ::ng-deep .white-modal .ant-modal-body {
+    padding: 10px !important;
+  }
+}
+
+.position-relative img {
+  transition: transform 1s ease-in-out !important;
+}
+
+.position-relative:hover img {
+  transform: scaleY(1.2) !important;
+}
+
+.image-container .gallery-image {
+  height: 24vh;
+  object-fit: cover;
+  transition: transform 1s ease-in-out;
+}
+
+.image-container:hover .gallery-image {
+  transform: scaleY(1.2);
+}
+
+// :host ::ng-deep app-feedback {
+//   .ant-modal-header,
+//   .ant-modal-title,
+//   .ant-modal-body {
+//     background-color: white !important;
+//   }
+// }

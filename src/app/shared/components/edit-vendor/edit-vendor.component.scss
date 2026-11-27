@@ -1,0 +1,38 @@
+.ng-invalid.ng-touched {
+    border-color: red;
+  }
+
+
+
+  
+  .custom-ok {
+  border-radius: 6px;
+border: 1px solid var(--theatreverse-booking-lovable-app-maroon, #800000);
+
+background: var(--theatreverse-booking-lovable-app-maroon, linear-gradient(180deg, #800000 0%, #000 153.33%));
+  color: white;
+  border-radius: 6px;
+  // padding: 5px 16px;
+  // font-weight: 500;
+  // transition: background 0.3s ease;
+}
+
+.custom-ok:hover {
+  background-color: rgba(180, 140, 60, 1);
+}
+
+.custom-cancel {
+border-radius: 6px;
+border: 1px solid var(--theatreverse-booking-lovable-app-maroon, #800000);
+background: var(--color-white-solid, #FFF);
+color: #800000;
+}
+
+.custom-cancel:hover {
+  background-color: #e6e6e6;
+}
+::ng-deep .ant-modal-body {
+  padding: 12px !important;
+  max-height: 68vh !important;
+  overflow-y: scroll;
+}

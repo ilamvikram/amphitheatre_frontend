@@ -1,0 +1,448 @@
+<div class="bg-success-subtle min-vh-100" style="padding: 20px" *ngIf="gallery">
+  <div class="containers">
+    <div style="display: flex; width: 100%; height: 60px; margin-bottom: 10px;">
+      <div style="display: flex; flex-direction: column; width: 100%">
+        <span style="
+            font-size: 25px;
+            font-weight: 500;
+            color: var(
+              --theatreverse-booking-lovable-app-burgundy,
+              var(--color-red-25, #800020)
+            );
+          ">Manage Gallery</span>
+        <span style="
+            font-size: 15px;
+            color: var(
+              --theatreverse-booking-lovable-app-dove-gray,
+              var(--color-grey-45, #737373)
+            );
+          ">View and manage all amphitheater bookings.</span>
+      </div>
+    </div>
+<!-- 
+    <div class="row align-items-center justify-content-between bg-white rounded shadow-sm mb-4" style="padding: 10px">
+      <div class="col-12 col-md-6 mb-2 mb-md-0" style="padding: 0px !important">
+        <nz-mention nzPlacement="top" class="w-100" style="
+            background: linear-gradient(
+                0deg,
+                var(--color-grey-93, #dcfce7) 0%,
+                var(--color-grey-93, #dcfce7) 100%
+              ),
+              var(--color-white-solid, #fff);
+            border-radius: 8px;
+          ">
+          <textarea rows="1" nzMentionTrigger nz-input (input)="onSearch($event)" class="form-control bg-light rounded"
+            placeholder="Search by event name" style="
+              background: linear-gradient(
+                  0deg,
+                  var(--color-grey-93, #dcfce7) 0%,
+                  var(--color-grey-93, #dcfce7) 100%
+                ),
+                var(--color-white-solid, #fff);
+            "></textarea>
+        </nz-mention>
+      </div>
+
+      <div class="col-12 col-md-3 text-md-end">
+        <button nz-button class="btn text-white w-100 w-md-auto d-flex align-items-center justify-content-center gap-2"
+          style="
+            background: linear-gradient(180deg, #800000 0%, #000 153.33%);
+            border-radius: 10px;
+            color: rgba(203, 161, 81, 1);
+          " (click)="openEvent()">
+          <svg xmlns="http://www.w3.org/2000/svg" height="14" width="16" fill="rgba(203, 161, 81, 1)"
+            viewBox="0 0 16 16">
+            <path d="M8 1v14M1 8h14" stroke="rgba(203, 161, 81, 1)" stroke-width="2" />
+          </svg>
+
+          <span style="color: rgba(203, 161, 81, 1)">Add Event</span>
+        </button>
+      </div>
+    </div> -->
+    <div
+      style="
+        display: flex;
+        width: 100%;
+        height: 60px;
+        background-color: rgb(255, 255, 255);
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        padding: 10px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+      "
+    >
+      <div
+        style="
+          width: 40%;
+          height: max-content;
+          background-color: #ffffff;
+          border-radius: 8px;
+        "
+      >
+        <nz-mention
+          nzPlacement="top"
+          style="background-color: #ffffff; border-radius: 8px"
+        >
+          <textarea
+            rows="1"
+            nzMentionTrigger
+            nz-input
+            placeholder="Search by name, email, or ID..."
+            style="
+              background: linear-gradient(
+                  0deg,
+                  var(--color-grey-93, #dcfce7) 0%,
+                  var(--color-grey-93, #dcfce7) 100%
+                ),
+                var(--color-white-solid, #fff);
+            "
+            (input)="onSearch($event)"
+          ></textarea>
+        </nz-mention>
+      </div>
+      <div
+        style="width: 60%; display: flex; justify-content: flex-end; gap: 20px"
+      >
+   
+
+        <button
+          nz-button
+          nzType="primary"
+          style="
+            width: 20%;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(
+              --theatreverse-booking-lovable-app-maroon,
+              linear-gradient(180deg, #800000 0%, #000 153.33%)
+            );
+            border: transparent;
+          "
+          (click)="openEvent()"
+        
+        >
+          <div style="display: flex">
+            <!-- <svg xmlns="http://www.w3.org/2000/svg" height="14" width="16" fill="black" viewBox="0 0 16 16">
+            <path d="M8 1v14M1 8h14" stroke="black" stroke-width="2"/>
+          </svg> -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="14"
+              width="16"
+              fill="rgba(203, 161, 81, 1)"
+              viewBox="0 0 16 16"
+            >
+              <path
+                d="M8 1v14M1 8h14"
+                stroke="rgba(203, 161, 81, 1)"
+                stroke-width="2"
+              />
+            </svg>
+          </div>
+          <div style="display: flex">
+            <span style="color: rgba(203, 161, 81, 1)">Add Booking</span>
+          </div>
+        </button>
+   
+      </div>
+    </div>
+
+
+
+
+    <div class="row g-4" *ngIf="filteredEventList.length > 0">
+      <div class="col-12 col-sm-4 col-md-3" *ngFor="let event of filteredEventList">
+        <div *ngIf="!event.images?.[0]" class="card text-white text-center bg-cover" [ngStyle]="{
+            'background-image': 'url(' + imageUrl + ')',
+            'background-size': 'cover',
+            'background-position': 'center',
+            'background-repeat': 'no-repeat',
+            height: '200px'
+          }">
+          <div class="card-body d-flex flex-column justify-content-center h-100 bg-dark bg-opacity-50">
+            <h5 class="card-title">{{ event.event_type }}</h5>
+            <div class="d-flex justify-content-center gap-4">
+              <div style="cursor: pointer" (click)="EditGallery(event)">
+                <i class="bi bi-pencil-fill"></i><br />
+                <small>Edit</small>
+              </div>
+              <div style="cursor: pointer" (click)="delGallery(event)">
+                <i class="bi bi-trash-fill"></i><br />
+                <small>Delete</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card when image exists -->
+        <div *ngIf="event.images?.[0]" class="card text-white text-center bg-cover" [ngStyle]="{
+            'background-image': 'url(' + event.images[0] + ')',
+            'background-size': 'cover',
+            'background-position': 'center',
+            'background-repeat': 'no-repeat',
+            height: '200px'
+          }">
+          <div class="card-body d-flex flex-column justify-content-center h-100 bg-dark bg-opacity-50">
+            <h5 class="card-title">{{ event.event_type }}</h5>
+            <div class="d-flex justify-content-center gap-4">
+              <div style="cursor: pointer" (click)="EditGallery(event)">
+                <i class="bi bi-pencil-fill"></i><br />
+                <small>Edit</small>
+              </div>
+              <div style="cursor: pointer" (click)="delGallery(event)">
+                <i class="bi bi-trash-fill"></i><br />
+                <small>Delete</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="noData" *ngIf="filteredEventList.length == 0" style="width: 100%">
+      <img class="noTableData" src="./../../../../assets/noTableData.svg" />
+    </div>
+  </div>
+</div>
+
+<div class="bg-success-subtle py-4 min-vh-100" style="padding: 20px" *ngIf="galleryPhotos">
+  <div style="display: flex; flex-direction: column; width: 100%">
+    <span style="
+            font-size: 25px;
+            font-weight: 500; margin-bottom: 20px;
+            color: var(
+              --theatreverse-booking-lovable-app-burgundy,
+              var(--color-red-25, #800020)
+            );
+          ">Edit Gallery</span>
+  </div>
+  <div class="containers">
+    <input [(ngModel)]="galleryValues.event_type" name="event_type" minlength="3" maxlength="30" class="form-control"
+      (input)="nameInput()" #eventType="ngModel" required eventNameValidator style="width: 250px" />
+    <p style="color: red; font-size: 12px">{{ error_event }}</p>
+
+    <div class="row g-3 m-0">
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-3" *ngFor="let item of galleryValues.images; let i = index">
+        <div class="card h-100 position-relative">
+          <img [src]="item" class="card-img-top" style="height: 120px; object-fit: cover" />
+          <div class="position-absolute top-50 start-50 translate-middle d-flex flex-column gap-2">
+            <div class="d-flex justify-content-center gap-4 mt-3">
+              <div style="
+                  cursor: pointer;
+                  color: maroon;
+                  text-align: center;
+                  font-weight: bold;
+                " (click)="viewImage(i, false)">
+                <i class="bi bi-eye"></i>
+                <small>Preview</small>
+              </div>
+              <div style="
+                  cursor: pointer;
+                  color: maroon;
+                  text-align: center;
+                  font-weight: bold;
+                " (click)="deleteImage(i, false)">
+                <i class="bi bi-trash-fill"></i>
+                <small>Delete</small>
+              </div>
+
+              <div *ngIf="i !== 0" style="
+                  cursor: pointer;
+                  color: maroon;
+                  text-align: center;
+                  font-weight: bold;
+                " (click)="setCoverImage(i)">
+                <i class="bi bi-star-fill"></i>
+                <small>Cover</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Uploaded Images (appended after galleryValues?.images) -->
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2 mb-3" *ngFor="let item of uploadedImages; let i = index">
+        <div class="card h-100 position-relative">
+          <img [src]="item" class="card-img-top" style="height: 120px; object-fit: cover" />
+          <div class="position-absolute top-50 start-50 translate-middle d-flex flex-column gap-2">
+            <div class="d-flex justify-content-center gap-4 mt-3">
+              <div style="
+                  cursor: pointer;
+                  color: maroon;
+                  font-weight: bold;
+                  text-align: center;
+                " (click)="viewImage(i, true)">
+                <i class="bi bi-eye"></i>
+                <small>Preview</small>
+              </div>
+              <div style="cursor: pointer; color: maroon; font-weight: bold" (click)="deleteImage(i, true)">
+                <i class="bi bi-trash-fill"></i>
+                <small>Delete</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-sm-4 col-md-3 col-lg-2" *ngIf="canUploadMore()">
+        <input type="file" accept=".jpg,.jpeg,.png,.gif,.bmp,.webp,.svg\+xml,.svg" #fileInput hidden multiple
+          (change)="onFileSelected($event)" />
+        <span class="fw-bold" style="
+            cursor: pointer;
+            font-size: 100px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            color: maroon;
+            justify-content: center;
+          " (click)="triggerFileUpload(fileInput)">
+          +
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <p *ngIf="
+          10 - this.galleryValues?.images?.length - uploadedImages.length > 0
+        ">
+        You can upload
+        {{ 10 - this.galleryValues?.images?.length - uploadedImages.length }}
+        more image{{
+        10 - this.galleryValues?.images?.length - uploadedImages.length === 1
+        ? ""
+        : "s"
+        }}.
+      </p>
+      <p *ngIf="
+          this.galleryValues?.images?.length + uploadedImages.length == 10
+        ">
+        You are already uploaded 10 images.
+      </p>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2 w-100">
+      <button class="btn" style="
+          background-color: white;
+          color: maroon;
+          border-color: 1px solid maroon;
+        " (click)="backGallery()">
+        Cancel
+      </button>
+      <button [disabled]="eventType.invalid || error_event" class="btn" style="background-color: maroon; color: white"
+        (click)="isupdateGallery()">
+        Update
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Image Preview Modal -->
+
+<nz-modal [(nzVisible)]="iscontact" (nzOnCancel)="imageBack()" [nzCancelText]="'No'" [nzClosable]="false"
+  [nzFooter]="null" class="custom-modal">
+  <ng-container *nzModalContent>
+    <div style="text-align: center">
+      <img *ngIf="selectedImageSrc" [src]="selectedImageSrc" alt="Image Preview"
+        style="width: 400px; max-height: 50vh" />
+    </div>
+    <div class="d-flex justify-content-end mt-3">
+      <button class="btn btn-primary" (click)="imageBack()">Back</button>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<!-- Add Event Modal -->
+<nz-modal [(nzVisible)]="addEvent" (nzOnCancel)="eventBack()" [nzCancelText]="'No'" [nzTitle]="'Add Event'"
+  [nzClosable]="false" [nzMaskClosable]="false" [nzFooter]="null" class="custom-modal">
+  <ng-container *nzModalContent>
+    <form [formGroup]="eventForm" class="p-2" autocomplete="off">
+      <div class="mb-3">
+        <label for="name" class="form-label">Event Name*</label>
+        <input nz-input type="text" minlength="3" maxlength="30" (input)="nameInput()" placeholder="Enter event Name"
+          formControlName="event_type" />
+        <p style="color: red; font-size: 12px">{{ error_event }}</p>
+      </div>
+
+      <div class="d-flex justify-content-end mt-3 gap-3">
+        <button class="btn btn-outline-danger" (click)="eventBack()">
+          Cancel
+        </button>
+        <button class="btn btn-primary" [disabled]="!eventForm.valid || error_event" (click)="eventOk()">
+          Submit
+        </button>
+      </div>
+    </form>
+  </ng-container>
+</nz-modal>
+
+<!-- Change Cover Photo -->
+<nz-modal [(nzVisible)]="isCover" (nzOnCancel)="coverCancel()" [nzCancelText]="'No'" [nzClosable]="false"
+  [nzFooter]="null" class="custom-modal">
+  <ng-container *nzModalContent>
+    <h6 style="text-align: center">
+      Are you sure you want to change this Photo to Cover Picture?
+    </h6>
+    <div class="d-flex justify-content-center gap-3">
+      <button class="btn btn-outline-danger" (click)="coverCancel()">No</button>
+      <button class="btn btn-outline-primary" (click)="cover()">Yes</button>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<!-- Delete Confirmation for Photo -->
+<nz-modal [(nzVisible)]="isdelete" (nzOnCancel)="deleteCancel()" [nzCancelText]="'No'" [nzClosable]="false"
+  [nzFooter]="null" class="custom-modal">
+  <ng-container *nzModalContent>
+    <h6 style="text-align: center">
+      Are you sure you want to delete this Photo?
+    </h6>
+    <div class="d-flex justify-content-center gap-3">
+      <button class="btn btn-outline-danger" (click)="deleteCancel()">
+        No
+      </button>
+      <button class="btn btn-outline-primary" (click)="deleteimage()">
+        Yes
+      </button>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<!-- Delete Confirmation for Folder -->
+<nz-modal [(nzVisible)]="isdeleteGallery" (nzOnCancel)="DeleteGallery()" [nzCancelText]="'No'" [nzClosable]="false"
+  [nzFooter]="null" class="custom-modal">
+  <ng-container *nzModalContent>
+    <h6 style="text-align: center">
+      Are you sure you want to delete the Event Gallery?
+    </h6>
+    <div class="d-flex justify-content-center gap-3">
+      <button class="btn btn-outline-danger" (click)="deleteGalleryCancel()">
+        No
+      </button>
+      <button class="btn btn-outline-primary" (click)="DeleteGallery()">
+        Yes
+      </button>
+    </div>
+  </ng-container>
+</nz-modal>
+
+<!-- Update Confirmation for Gallery -->
+<nz-modal [(nzVisible)]="isUpdateGallery" (nzOnCancel)="updateGallery()" [nzCancelText]="'No'" [nzClosable]="false"
+  [nzFooter]="null" class="custom-modal">
+  <ng-container *nzModalContent>
+    <h6 style="text-align: center">
+      Are you sure you want to Update this Event Gallery?
+    </h6>
+    <div class="d-flex justify-content-center gap-3">
+      <button class="btn btn-outline-danger" (click)="updateGalleryCancel()">
+        No
+      </button>
+      <button class="btn btn-outline-primary" (click)="updateGallery()">
+        Yes
+      </button>
+    </div>
+  </ng-container>
+</nz-modal>

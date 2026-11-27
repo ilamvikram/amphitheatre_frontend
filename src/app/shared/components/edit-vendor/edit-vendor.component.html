@@ -1,0 +1,187 @@
+<nz-modal
+  [(nzVisible)]="isVisible"
+  [nzTitle]="'Edit Vendors'"
+  [nzWidth]="500"
+  [nzOkLoading]="isSaving"
+  [nzMaskClosable]="false"
+   [nzFooter]="modalFooter"
+    (nzOnCancel)="handleCancel()"
+     [nzClosable]="false"
+>
+
+ <ng-template #modalFooter>
+    <button
+      nz-button
+      class="custom-cancel"
+      (click)="handleCancel()"
+    >
+      Cancel
+    </button>
+    <button
+      nz-button
+      [nzType]="'primary'"
+      [nzLoading]="isSaving"
+      class="custom-ok"
+      (click)="submitEditForm()"
+    >
+      Save
+    </button>
+  </ng-template>
+  <ng-container *nzModalContent>
+    <form [formGroup]="vendorForm">
+      <div class="mb-3">
+        <label for="name" class="form-label">Contact Name</label>
+        <input
+          nz-input
+          type="text"
+          class="form-control"
+          maxlength="30"
+          placeholder="Name"
+          (keypress)="onTextInput($event)"
+          formControlName="name"
+          [ngClass]="{ 'is-invalid': isInvalid('name') }"
+        />
+        <div class="invalid-feedback" *ngIf="isInvalid('name')">
+          Enter the vaild Name.
+        </div>
+      </div>
+      <div class="mb-3">
+        <label for="company_name" class="form-label">Company Name</label>
+        <input
+          nz-input
+          type="text"
+          class="form-control"
+          maxlength="30"
+          placeholder="company name"
+          (keypress)="onTextInput($event)"
+          formControlName="company_name"
+          [ngClass]="{ 'is-invalid': isInvalid('company_name') }"
+        />
+        <div class="invalid-feedback" *ngIf="isInvalid('company_name')">
+          Enter the Company name.
+        </div>
+      </div>
+      <div class="row mb-3 align-items-end">
+        <div class="col-6 col-md-4 col-lg-3">
+          <label for="country_code" class="form-label">Country Code</label>
+          <nz-select
+            nzPlaceHolder="Code"
+            formControlName="country_code"
+            (ngModelChange)="onCountryChange($event)"
+            class="w-100"
+            id="country_code"
+          >
+            <nz-option
+              *ngFor="let country of countrycd"
+              [nzValue]="country.dial_code"
+              [nzLabel]="country.code + ' (' + country.dial_code + ')'"
+            >
+            </nz-option>
+          </nz-select>
+        </div>
+
+        <div class="col-6 col-md-8 col-lg-9">
+          <label for="mobile" class="form-label">Mobile No</label>
+          <input
+            nz-input
+            id="mobile"
+            maxlength="15"
+            minlength="7"
+            class="form-control"
+            (keypress)="numberOnly($event)"
+            placeholder="Mobile No."
+            formControlName="mobile"
+            (input)="
+              onPhoneNumberInput(
+                $event,
+                vendorForm.get('country_code')?.value ?? ''
+              )
+            "
+            [ngClass]="{ 'is-invalid': isInvalid('mobile') }"
+          />
+        </div>
+        <span id="span" *ngIf="isInvalid('mobile')">
+          Enter the vaild Mobile number.
+        </span>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label">Email ID</label>
+        <input
+          nz-input
+          type="email"
+          class="form-control"
+          placeholder="Email ID"
+          formControlName="email"
+          [ngClass]="{ 'is-invalid': isInvalid('email') }"
+        />
+        <div class="invalid-feedback" *ngIf="isInvalid('email')">
+          Enter the vaild Email.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="address" class="form-label">Address</label>
+        <textarea
+          nz-input
+          placeholder="address"
+          formControlName="address"
+          [nzAutosize]="{ minRows: 2, maxRows: 6 }"
+          [ngClass]="{ 'is-invalid': isInvalid('address') }"
+        ></textarea>
+        <div class="invalid-feedback" *ngIf="isInvalid('address')">
+          Enter the vaild Address.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="gst_no" class="form-label">GST No</label>
+        <input
+          nz-input
+          type="text"
+          class="form-control"
+          maxlength="15"
+          placeholder="GST Format: 12ABCDE2134F2Z5"
+          formControlName="gst_no"
+          [ngClass]="{ 'is-invalid': isInvalid('gst_no') }"
+        />
+        <div class="invalid-feedback" *ngIf="isInvalid('gst_no')">
+          Enter the vaild GST no.
+        </div>
+      </div>
+
+      <div class="mb-3 d-flex flex-column">
+        <label class="form-label">Document Details</label>
+        <div class="d-flex justify-content-between">
+          <nz-upload
+            [nzFileList]="fileList"
+            [nzBeforeUpload]="beforeUpload"
+            [nzShowUploadList]="{
+              showPreviewIcon: true,
+              showRemoveIcon: false
+            }"
+            [nzListType]="'text'"
+          >
+            <button
+              nz-button
+              class="btn btn-primary"
+              *ngIf="fileList.length === 0"
+            >
+              <i nz-icon nzType="upload"></i>
+              Upload New Document
+            </button>
+          </nz-upload>
+
+          <button
+            nz-button
+            class="btn mt-3 btn-danger"
+            *ngIf="fileList.length > 0"
+            (click)="onRemoveFile(fileList[0])"
+          >
+            <i nz-icon nzType="delete"></i>
+          </button>
+        </div>
+      </div>
+    </form>
+  </ng-container>
+</nz-modal>

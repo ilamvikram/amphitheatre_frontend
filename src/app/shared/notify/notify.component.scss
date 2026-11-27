@@ -1,0 +1,26 @@
+.card-item {
+  display: flex;
+  align-items: center;
+  background-color: azure;
+  width: 100%;
+  min-height: 50px;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  /* Adjust size */
+  height: 40px;
+  /* Adjust size */
+  margin-right: 10px;
+}
+
+::ng-deep .mat-snack-bar-container {
+  background-color: white;
+  color: black;
+}
