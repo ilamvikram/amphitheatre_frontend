@@ -443,12 +443,19 @@ export class GalleryComponent {
     this.isdeleteGallery = false;
   }
 
+  // get() {
+  //   this.service.addEvent_get().subscribe((data: any) => {
+  //     this.eventList = data;
+  //     this.filteredEventList = data;
+  //   });
+  // }
   get() {
-    this.service.addEvent_get().subscribe((data: any) => {
-      this.eventList = data;
-      this.filteredEventList = data;
-    });
-  }
+  this.service.addEvent_get().subscribe((data: any) => {
+    const events = data ?? [];
+    this.eventList = events;
+    this.filteredEventList = events;
+  });
+}
 
   ngOnInit(): void {
     // const stored = localStorage.getItem('uploadedImages');

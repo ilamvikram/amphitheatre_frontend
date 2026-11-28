@@ -601,18 +601,31 @@ export class LandingComponent implements OnInit, AfterViewChecked {
       this.imageChunks.push(this.imageObjects.slice(i, i + chunkSize));
     }
   }
+  // get() {
+  //   this.service.addEvent_get().subscribe((data: any) => {
+  //     this.imageObjects = data
+  //       .filter((item: any) => item.images?.[0])
+  //       .map((item: any) => ({
+  //         image: item.images[0],
+  //         fullObject: item,
+  //       }));
+  //     console.log('Image-object pairs:', this.imageObjects);
+  //     this.chunkImages();
+  //   });
+  // }/
+
   get() {
-    this.service.addEvent_get().subscribe((data: any) => {
-      this.imageObjects = data
-        .filter((item: any) => item.images?.[0])
-        .map((item: any) => ({
-          image: item.images[0],
-          fullObject: item,
-        }));
-      console.log('Image-object pairs:', this.imageObjects);
-      this.chunkImages();
-    });
-  }
+  this.service.addEvent_get().subscribe((data: any) => {
+    this.imageObjects = (data ?? [])
+      .filter((item: any) => item.images?.[0])
+      .map((item: any) => ({
+        image: item.images[0],
+        fullObject: item,
+      }));
+    console.log('Image-object pairs:', this.imageObjects);
+    this.chunkImages();
+  });
+}
 
   onImageClick(obj: EventData): void {
     this.arrayImages = obj.images;
