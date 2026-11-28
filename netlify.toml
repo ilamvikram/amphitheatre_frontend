@@ -1,5 +1,5 @@
 [build]
-  command = "npm run build"
+  command = "npm run build && mkdir -p dist/event/browser && cp -r dist/event/*.* dist/event/browser/"
   publish = "dist/event"
 
 [[redirects]]
